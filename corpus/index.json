@@ -3,6 +3,7 @@
   "entries": [
     { "library": "gnutls",  "path": "gnutls.json" },
     { "library": "libcurl", "path": "libcurl.json" },
+    { "library": "mikebom-ci-test", "path": "mikebom-ci-test.json" },
     { "library": "openssl", "path": "openssl.json" },
     { "library": "pcre",    "path": "pcre.json" },
     { "library": "pcre2",   "path": "pcre2.json" },

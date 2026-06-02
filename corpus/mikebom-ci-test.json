@@ -1,0 +1,17 @@
+{
+  "library": "mikebom-ci-test",
+  "target_purl": "pkg:generic/mikebom-ci-test",
+  "symbols": [
+    "mikebom_ci_test_alpha",
+    "mikebom_ci_test_beta",
+    "mikebom_ci_test_gamma",
+    "mikebom_ci_test_delta",
+    "mikebom_ci_test_epsilon",
+    "mikebom_ci_test_zeta",
+    "mikebom_ci_test_eta",
+    "mikebom_ci_test_theta",
+    "mikebom_ci_test_iota",
+    "mikebom_ci_test_kappa"
+  ],
+  "notes": "Deliberate-failure fixture for T030. Omits the REQUIRED `min_symbols` field — ajv schema validation MUST reject this record. This file exists only on a throwaway branch and is removed before the branch is closed; it never reaches main."
+}
