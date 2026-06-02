@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kusari-sandbox/mikebom-fingerprints/schema/index.v1.json",
+  "title": "mikebom symbol-fingerprint corpus index",
+  "description": "Aggregated index enumerating per-library corpus files. mikebom-cli batch-loads via this index.",
+  "type": "object",
+  "required": ["version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["library", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "library": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9\\-\\.]*$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9\\-\\.]*\\.json$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

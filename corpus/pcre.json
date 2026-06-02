@@ -1,0 +1,19 @@
+{
+  "library": "pcre",
+  "target_purl": "pkg:generic/pcre",
+  "symbols": [
+    "pcre_compile",
+    "pcre_exec",
+    "pcre_free",
+    "pcre_study",
+    "pcre_get_substring",
+    "pcre_version",
+    "pcre_fullinfo",
+    "pcre_compile2",
+    "pcre_dfa_exec",
+    "pcre_jit_exec"
+  ],
+  "min_symbols": 8,
+  "version_hint": ">=8.0, <9.0 (PCRE 8.x final; API frozen at 8.45)",
+  "notes": "PCRE 8.x. `pcre_*` prefix (distinct from `pcre2_*`). API frozen as of PCRE 8.45 (final 8.x release, 2021). min_symbols=8 inherited from milestone 099."
+}
