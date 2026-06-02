@@ -1,0 +1,157 @@
+# Contributing to mikebom-fingerprints
+
+Thank you for considering a contribution. This corpus's strength is
+its breadth — every library you add lets mikebom identify one more
+piece of the static-link supply chain.
+
+## Adding a new library
+
+### Step 1 — Decide if this library belongs here
+
+The fingerprint approach works when:
+
+- The library exports a stable set of public-API symbols that don't
+  vary across minor versions.
+- At least ~15 of those symbols carry a library-distinctive prefix
+  (`SSL_`, `sqlite3_`, `curl_easy_`) or otherwise unique naming.
+- The library is meaningfully present in real-world binaries via
+  static linking (look at `ldd` output: dynamically-linked-only
+  libraries are already identified via the existing dynamic-linkage
+  reader in mikebom-cli).
+
+The fingerprint approach does NOT work well when:
+
+- The library deliberately matches another's ABI (e.g., BoringSSL ↔
+  OpenSSL — same symbol names; can't disambiguate).
+- The public API is huge with no stable 10-symbol slice (LLVM is
+  a canonical example — too many entry points across too many
+  sub-libraries).
+- The binary in question links the library via dlopen() + per-version
+  symbol lookups (the symbols may not appear in `.dynsym` at all).
+
+If you're not sure, open an issue first; we can triage together.
+
+### Step 2 — Write the record
+
+Create `corpus/<library>.json` matching `schema/fingerprint-record.v1.json`:
+
+```json
+{
+  "library": "libxml2",
+  "target_purl": "pkg:generic/libxml2",
+  "symbols": [
+    "xmlParseDoc",
+    "xmlReaderNewMemory",
+    "xmlFreeDoc",
+    "xmlNewDoc",
+    "xmlSaveFormatFileEnc",
+    "xmlXPathEvalExpression",
+    "xmlXPathFreeContext",
+    "xmlInitParser",
+    "xmlCleanupParser",
+    "xmlNodeGetContent",
+    "xmlGetProp",
+    "xmlHasProp",
+    "xmlAddChild",
+    "xmlNewNode"
+  ],
+  "min_symbols": 10,
+  "version_hint": ">=2.9",
+  "notes": "Public API stable across libxml2 2.9.x and 2.10.x. min_symbols=10 because 8 of these (xml* prefix) can also appear in libxslt-using binaries that statically embed libxml2 fragments; 10+ is the practical floor for confident identification."
+}
+```
+
+### Step 3 — Picking `min_symbols`
+
+This is the most important field. Wrong value = false positives.
+
+Rule of thumb:
+
+- **5-7**: tightly-versioned library with unmistakable symbols. SQLite (`sqlite3_*` prefix) is the canonical case — the prefix alone disambiguates.
+- **8-10**: typical case. Library has a distinctive prefix but some symbols overlap with related libraries.
+- **11-15**: promiscuous library whose individual symbols appear in many binaries that aren't the library itself. zlib's `inflate`/`deflate` show up in any binary that statically embeds a compression helper.
+- **>15**: rare; usually means the library is too noisy to fingerprint reliably.
+
+The CI enforces `min_symbols >= 5` and `symbols.length >= min_symbols` (the mathematical floor — can't match more than the record lists). Higher `min_symbols` reduces false positives but also reduces true positives (a stripped binary may not export all symbols). The existing seeded records use an 80% match floor (8 of 10) inherited from milestone 099 — a reasonable default to start from when authoring a new record.
+
+Document your choice in `notes:` so a future maintainer can audit.
+
+### Step 4 — Pick symbols carefully
+
+- **DO** include symbols with the library's distinctive prefix (`SSL_`, `curl_easy_`, `gnutls_`).
+- **DO** include symbols that are part of the library's documented public API. Internal helpers may not be exported in stripped builds.
+- **DON'T** include common-prefix tripwire terms: `init`, `start`, `open`, `close`, `read`, `write`, `error`, `version`, `info`, `debug`. CI rejects these unless you justify in `notes:` with `# tripwire-ok: <reason>`.
+- **DON'T** include version-specific symbols (e.g., `foo_v2_new` that only exists in 2.x). Stick to symbols stable across the version range named in `version_hint`.
+
+### Step 5 — Update the index
+
+Add a line to `corpus/index.json`:
+
+```json
+{ "library": "libxml2", "path": "libxml2.json" }
+```
+
+Keep the array sorted alphabetically by `library` for diff-friendliness.
+
+### Step 6 — Pre-flight validate
+
+```bash
+./scripts/validate.sh
+```
+
+This runs the same JSON Schema + invariants checks as CI. Fix any errors locally first.
+
+### Step 7 — Open the PR
+
+Use this PR title format: `add fingerprint: <library>`.
+
+PR body template:
+
+```markdown
+## Library
+<library name> — link to upstream homepage
+
+## Rationale
+Why mikebom should identify this library (real-world prevalence, supply-chain interest).
+
+## Symbol selection
+- N symbols included; min_symbols=K.
+- Symbols sourced from <upstream-header-file>.
+- Version range: <hint>.
+
+## Verification
+Show a binary you confirmed mikebom can identify via this record (binary name + `readelf --dyn-syms` output excerpt).
+```
+
+CI runs:
+
+1. JSON Schema validation against `schema/fingerprint-record.v1.json` and `schema/index.v1.json`.
+2. Cross-field invariants per `scripts/validate-invariants.sh`.
+3. `(library, variant)` uniqueness check against existing corpus.
+
+A reviewer (currently the maintainers; eventually a rotating set) approves; CI must be green; merge.
+
+## Updating an existing library
+
+Same flow — modify the existing `corpus/<library>.json`. PRs that LOOSEN `min_symbols` (allow MORE false positives) get extra scrutiny; PRs that TIGHTEN it are easier to merge.
+
+## Removing a library
+
+Open an issue first explaining the rationale (the library is identified more reliably another way, the upstream library is end-of-life and out-of-scope, the record has unacceptable false-positive rates that can't be addressed by tightening `min_symbols`). After issue triage, open a PR removing both the corpus file AND the index entry.
+
+## Schema evolution
+
+The schema is versioned by filename (`fingerprint-record.v1.json`, future `v2`). Breaking schema changes:
+
+1. Land `fingerprint-record.v2.json` alongside `v1`.
+2. Coordinate with mikebom-cli maintainers — mikebom-cli MUST handle both schemas before any v2 records merge.
+3. Migrate corpus files to v2 in a follow-up PR.
+4. Eventually deprecate v1.
+
+This is significant work; coordinate via issue first.
+
+## Code of conduct
+
+This repository follows the same standards of conduct as the upstream
+[mikebom](https://github.com/kusari-sandbox/mikebom) project. Be kind;
+review patiently; assume good faith.

@@ -1,0 +1,19 @@
+{
+  "library": "libcurl",
+  "target_purl": "pkg:generic/libcurl",
+  "symbols": [
+    "curl_easy_init",
+    "curl_easy_setopt",
+    "curl_easy_perform",
+    "curl_easy_cleanup",
+    "curl_easy_getinfo",
+    "curl_multi_init",
+    "curl_multi_add_handle",
+    "curl_global_init",
+    "curl_version",
+    "curl_slist_append"
+  ],
+  "min_symbols": 8,
+  "version_hint": ">=7.0",
+  "notes": "Public API stable across libcurl 7.x and 8.x. min_symbols=8 inherited from milestone 099. `curl_*` prefix is highly distinctive; false-positive risk is low."
+}

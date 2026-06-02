@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kusari-sandbox/mikebom-fingerprints/schema/fingerprint-record.v1.json",
+  "title": "mikebom symbol-fingerprint record",
+  "description": "One library's identity claim. Loaded by mikebom-cli at scan time; mikebom emits one component per match.",
+  "type": "object",
+  "required": ["library", "target_purl", "symbols", "min_symbols"],
+  "additionalProperties": false,
+  "properties": {
+    "library": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9\\-\\.]*$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "Canonical library name. Used as the filename stem AND in the emitted PURL. Lowercase ASCII + '-' + '.' only."
+    },
+    "target_purl": {
+      "type": "string",
+      "pattern": "^pkg:[a-z][a-z0-9\\-]*\\/.+",
+      "maxLength": 256,
+      "description": "The PURL form mikebom emits when this record fires. MUST parse as a valid package-url. Typical: pkg:generic/<library>."
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "maxLength": 128
+      },
+      "minItems": 10,
+      "uniqueItems": true,
+      "description": "List of public-API symbol names. mikebom builds a HashSet at load time. Order is informational only."
+    },
+    "min_symbols": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 100,
+      "description": "Minimum number of `symbols` that must appear in a target binary's .dynsym for this record to fire. CI also enforces symbols.length >= 2 * min_symbols."
+    },
+    "version_hint": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Free-form version range or stability marker (e.g., '>=3.0, <4.0', 'stable-api-since-1.18'). Informational; surfaces as mikebom:version-hint annotation."
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9\\-]*$",
+      "maxLength": 32,
+      "description": "Fork/variant discriminator. Two records with the same library but different variant fire independently."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "Free-form curator note. Document min_symbols rationale, symbol-selection choices, false-positive risks. NOT emitted to the SBOM."
+    }
+  }
+}

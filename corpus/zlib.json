@@ -1,0 +1,19 @@
+{
+  "library": "zlib",
+  "target_purl": "pkg:generic/zlib",
+  "symbols": [
+    "deflate",
+    "inflate",
+    "deflateInit_",
+    "inflateInit_",
+    "deflateEnd",
+    "inflateEnd",
+    "crc32",
+    "adler32",
+    "compress",
+    "uncompress"
+  ],
+  "min_symbols": 8,
+  "version_hint": ">=1.2",
+  "notes": "Public API stable across zlib 1.2.x and 1.3.x. min_symbols=8 inherited from milestone 099. Note: `deflate`/`inflate` individually can appear in binaries that statically embed compression helpers but aren't full zlib — the 8-symbol floor (which requires the `*Init_` constructors AND `crc32`/`adler32`) reduces this false-positive rate."
+}

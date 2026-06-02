@@ -1,0 +1,19 @@
+{
+  "library": "gnutls",
+  "target_purl": "pkg:generic/gnutls",
+  "symbols": [
+    "gnutls_init",
+    "gnutls_deinit",
+    "gnutls_handshake",
+    "gnutls_record_send",
+    "gnutls_record_recv",
+    "gnutls_global_init",
+    "gnutls_global_deinit",
+    "gnutls_set_default_priority",
+    "gnutls_credentials_set",
+    "gnutls_session_set_ptr"
+  ],
+  "min_symbols": 8,
+  "version_hint": ">=3.0",
+  "notes": "GnuTLS. `gnutls_*` prefix; Mozilla NSS / OpenSSL alternative common on Debian-derived distros. API stable since GnuTLS 3.0 (2011). min_symbols=8 inherited from milestone 099."
+}

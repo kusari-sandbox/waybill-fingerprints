@@ -1,0 +1,58 @@
+name: validate corpus
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: schema + invariants
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "20"
+
+      - name: Install ajv-cli
+        run: npm install -g ajv-cli@5
+
+      - name: Verify jq is present
+        run: jq --version
+
+      - name: Schema-validate per-library files
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in corpus/*.json; do
+            base="$(basename "${f}")"
+            [[ "${base}" == "index.json" ]] && continue
+            echo "::group::${f}"
+            ajv validate \
+              --spec=draft2020 \
+              --strict=true \
+              -s schema/fingerprint-record.v1.json \
+              -d "${f}"
+            echo "::endgroup::"
+          done
+
+      - name: Schema-validate the index
+        run: |
+          ajv validate \
+            --spec=draft2020 \
+            --strict=true \
+            -s schema/index.v1.json \
+            -d corpus/index.json
+
+      - name: Cross-field invariants
+        run: bash scripts/validate-invariants.sh

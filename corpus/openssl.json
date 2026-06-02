@@ -1,0 +1,19 @@
+{
+  "library": "openssl",
+  "target_purl": "pkg:generic/openssl",
+  "symbols": [
+    "OPENSSL_init_ssl",
+    "OPENSSL_init_crypto",
+    "SSL_CTX_new",
+    "SSL_library_init",
+    "EVP_DigestInit_ex",
+    "EVP_EncryptInit_ex",
+    "RSA_new",
+    "BN_new",
+    "X509_new",
+    "ERR_get_error"
+  ],
+  "min_symbols": 8,
+  "version_hint": ">=1.1, including 3.x",
+  "notes": "Public API stable across OpenSSL 1.1.x and 3.x. min_symbols=8 inherited from milestone 099's in-source corpus; the 80% match floor (8 of 10) survives the typical static-link case where 1-2 symbols may be tree-shaken out. BoringSSL and LibreSSL share most of these symbols by design — mikebom's milestone-026 version-string scanner disambiguates via the BoringSSL/LibreSSL banner strings; this corpus only emits pkg:generic/openssl regardless of fork."
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    { "library": "gnutls",  "path": "gnutls.json" },
+    { "library": "libcurl", "path": "libcurl.json" },
+    { "library": "openssl", "path": "openssl.json" },
+    { "library": "pcre",    "path": "pcre.json" },
+    { "library": "pcre2",   "path": "pcre2.json" },
+    { "library": "sqlite",  "path": "sqlite.json" },
+    { "library": "zlib",    "path": "zlib.json" }
+  ]
+}

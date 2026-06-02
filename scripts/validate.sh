@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# validate.sh — local pre-flight validator. Matches what CI runs.
+#
+# Usage: ./scripts/validate.sh
+#
+# Requires:
+#   - jq (cross-platform)
+#   - npx + ajv-cli (Node.js) — bundled via `npm install -g ajv-cli`
+#     or via `npx --yes -p ajv-cli@5 ajv ...`
+#
+# Exits 0 on success, non-zero on any validation failure.
+
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${REPO_ROOT}"
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo "FAIL: jq not installed (brew install jq / apt install jq)" >&2
+  exit 1
+fi
+
+if ! command -v npx >/dev/null 2>&1; then
+  echo "FAIL: npx not installed (install Node.js)" >&2
+  exit 1
+fi
+
+echo "=== JSON Schema validation (per-library files) ==="
+shopt -s nullglob
+for f in corpus/*.json; do
+  base="$(basename "${f}")"
+  [[ "${base}" == "index.json" ]] && continue
+  echo "  ${f}"
+  npx --yes -p ajv-cli@5 ajv validate \
+    -s schema/fingerprint-record.v1.json \
+    -d "${f}" \
+    --spec=draft2020 \
+    --strict=true >/dev/null
+done
+
+echo ""
+echo "=== JSON Schema validation (index) ==="
+echo "  corpus/index.json"
+npx --yes -p ajv-cli@5 ajv validate \
+  -s schema/index.v1.json \
+  -d corpus/index.json \
+  --spec=draft2020 \
+  --strict=true >/dev/null
+
+echo ""
+echo "=== Cross-field invariants ==="
+bash scripts/validate-invariants.sh
+
+echo ""
+echo "✓ all checks passed"

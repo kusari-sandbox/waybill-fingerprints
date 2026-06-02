@@ -1,0 +1,19 @@
+{
+  "library": "pcre2",
+  "target_purl": "pkg:generic/pcre2",
+  "symbols": [
+    "pcre2_compile_8",
+    "pcre2_match_8",
+    "pcre2_match_data_create_8",
+    "pcre2_substring_get_byname_8",
+    "pcre2_substring_get_bynumber_8",
+    "pcre2_get_ovector_pointer_8",
+    "pcre2_code_free_8",
+    "pcre2_match_data_free_8",
+    "pcre2_compile_context_create_8",
+    "pcre2_set_compile_extra_options_8"
+  ],
+  "min_symbols": 8,
+  "version_hint": ">=10.0",
+  "notes": "PCRE 10.x. 8-bit width variant only (`pcre2_*_8` — `libpcre2-8`); 16-bit / 32-bit variants deferred (separate `libpcre2-{16,32}` artifacts; same NVD CPE `pcre:pcre2`). min_symbols=8 inherited from milestone 099."
+}
