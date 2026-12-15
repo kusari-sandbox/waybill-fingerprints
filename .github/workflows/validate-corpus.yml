@@ -54,5 +54,29 @@ jobs:
             -s schema/index.v1.json \
             -d corpus/index.json
 
+      - name: Schema-validate library entries
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in libraries/*.json; do
+            base="$(basename "${f}")"
+            [[ "${base}" == "index.json" ]] && continue
+            echo "::group::${f}"
+            ajv validate \
+              --spec=draft2020 \
+              --strict=true \
+              -s schema/library-entry.v1.json \
+              -d "${f}"
+            echo "::endgroup::"
+          done
+
+      - name: Schema-validate the library index
+        run: |
+          ajv validate \
+            --spec=draft2020 \
+            --strict=true \
+            -s schema/library-index.v1.json \
+            -d libraries/index.json
+
       - name: Cross-field invariants
         run: bash scripts/validate-invariants.sh

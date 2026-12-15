@@ -1,46 +1,56 @@
-# mikebom-fingerprints
+# waybill-fingerprints
 
-Symbol-fingerprint corpus consumed by [mikebom](https://github.com/kusari-sandbox/mikebom).
+Identity data consumed by [waybill](https://github.com/kusari-oss/waybill):
+the facts waybill identifies libraries in binaries by. Two kinds live here:
 
-Each entry in `corpus/<library>.json` describes how to identify a
-statically-linked C library from the public-API symbols it exports
-in a binary's `.dynsym` table. mikebom-cli loads SHA-pinned snapshots
-of this repo at scan time and emits `pkg:generic/<library>` (or the
-record's declared PURL) for each library it identifies.
+- **`libraries/`**: the identity corpus. One entry per library: its
+  names, the version banner it embeds in a binary (a prefix and a version
+  grammar) or the anchor that makes a bare version string meaningful, and
+  the evidence for both. waybill embeds a pinned snapshot of this
+  directory in each release; `waybill corpus update` takes a newer commit
+  on request. See waybill's
+  [identity corpus reference](https://github.com/kusari-oss/waybill/blob/main/docs/reference/identity-corpus.md).
+- **`corpus/`**: symbol-fingerprint records, read with
+  `waybill sbom scan --fingerprints-corpus` (milestone 108). Each
+  `corpus/<library>.json` identifies a statically linked C library from
+  the public-API symbols it exports.
 
-## What this corpus IS
+## What this repository IS
 
-- A versioned, SHA-pinned collection of symbol-fingerprint records.
-- Independently growable: new libraries are added here without
-  touching mikebom-cli.
+- A versioned, commit-pinned collection of identity data. Every SBOM
+  waybill writes names the commit of `libraries/` it used, so a scan can
+  be reproduced with `waybill sbom scan --corpus-rev <commit>`.
+- Independently growable: a library whose version fits an existing
+  grammar is added here without touching waybill.
+- Data, never code. An entry chooses among the grammars waybill's engine
+  implements; it cannot add behaviour.
 - Apache-2.0 licensed; PRs welcome.
 
-## What this corpus is NOT
+## What this repository is NOT
 
-- A vulnerability database. The corpus identifies libraries; CVE
-  matching is downstream.
-- A general "binary analysis" data source. CPE candidates, embedded
-  version strings, and other binary metadata stay inside mikebom-cli.
-- A registry. Records are append-only via PR review; there's no API
-  for runtime mutation.
+- A vulnerability database. The data identifies libraries; CVE matching
+  is downstream.
+- A registry. Entries change by reviewed PR; there's no API for runtime
+  mutation.
 
 ## Repo layout
 
 ```text
 .
-├── README.md                                # This file
-├── CONTRIBUTING.md                          # PR template + reviewer guidelines
+├── README.md
+├── CONTRIBUTING.md
 ├── LICENSE                                  # Apache-2.0
+├── libraries/
+│   ├── index.json                           # Lists the entry files (format version 1)
+│   ├── zlib.json                            # One entry per library
+│   └── …
 ├── corpus/
-│   ├── index.json                           # Aggregated index enumerating per-library files
-│   ├── openssl.json                         # One record per library file
-│   ├── zlib.json
-│   ├── libcurl.json
-│   ├── sqlite.json
-│   ├── pcre.json
-│   ├── pcre2.json
-│   └── gnutls.json
+│   ├── index.json                           # Lists the fingerprint records
+│   ├── openssl.json                         # One record per library
+│   └── …
 ├── schema/
+│   ├── library-entry.v1.json                # JSON Schema for `libraries/<slug>.json`
+│   ├── library-index.v1.json                # JSON Schema for `libraries/index.json`
 │   ├── fingerprint-record.v1.json           # JSON Schema for `corpus/<library>.json`
 │   └── index.v1.json                        # JSON Schema for `corpus/index.json`
 ├── scripts/
@@ -50,24 +60,29 @@ record's declared PURL) for each library it identifies.
     └── validate-corpus.yml                  # CI: schema + invariants validation
 ```
 
-## How mikebom consumes this corpus
+## Adding or changing a library entry
 
-1. mikebom-cli is built with a corpus-SHA pin in its `Cargo.toml` (`[package.metadata.fingerprints].corpus_sha`).
-2. Operators opt in with `mikebom sbom scan --fingerprints-corpus`.
-3. mikebom-cli pulls the SHA-pinned snapshot from `https://github.com/kusari-sandbox/mikebom-fingerprints/archive/<sha>.tar.gz`, caches it at `~/.cache/mikebom/fingerprints/<sha>/`, and stamps `mikebom:fingerprint-corpus-sha: <12-hex>` on every match for provenance.
+1. Add `libraries/<slug>.json` conforming to `schema/library-entry.v1.json`,
+   and list it in `libraries/index.json`.
+2. Give it **samples** taken from real builds (`{text, version}`: each text
+   must identify this library at that version, and no other), the builds
+   the banner was **observed** in, its **provenance**, and a source in
+   `evidence.alias_sources` for every name beyond the slug.
+3. Run `scripts/validate.sh`. CI runs the schemas and the cross-field
+   invariants: unique slugs, the index equal to the files present, and no
+   banner prefix that equals or begins another.
+4. To try it before it merges: `waybill sbom scan --corpus-source
+   <checkout>/libraries`. waybill checks every sample through its engine
+   and refuses the source if one fails.
 
-See [mikebom milestone 108 spec](https://github.com/kusari-sandbox/mikebom/blob/main/specs/108-fingerprint-corpus/spec.md) for the full design.
+A library whose version needs a new grammar needs a waybill change and a
+schema change together.
 
-## How to add a library
+## Adding a fingerprint record
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the step-by-step. Short version:
-
-1. Fork this repo.
-2. Add `corpus/<library>.json` conforming to `schema/fingerprint-record.v1.json`.
-3. Update `corpus/index.json` to enumerate the new file.
-4. Run `scripts/validate.sh` locally.
-5. Open a PR. CI runs schema validation + the cross-field invariants in `scripts/validate-invariants.sh`.
-6. On merge, the new corpus SHA is consumed by the next mikebom-cli release that bumps the pin.
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md). Add `corpus/<library>.json`
+conforming to `schema/fingerprint-record.v1.json`, list it in
+`corpus/index.json`, and run `scripts/validate.sh`.
 
 ## License
 
