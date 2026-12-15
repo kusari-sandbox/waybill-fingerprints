@@ -117,6 +117,96 @@ for f in "${CORPUS_DIR}"/*.json; do
   done < <(jq -r '.symbols[]' "${f}")
 done
 
+# 3. libraries/: the identity entries (waybill spec 1962). The schema covers
+#    each file's shape; these are the rules across fields and files. waybill
+#    itself also runs every sample through its engine when it loads them.
+LIB_DIR="libraries"
+LIB_INDEX="${LIB_DIR}/index.json"
+if [[ -f "${LIB_INDEX}" ]]; then
+  declare -a lib_index_paths=()
+  while IFS= read -r path; do
+    lib_index_paths+=("${path}")
+  done < <(jq -r '.entries[].path' "${LIB_INDEX}")
+  declare -a lib_fs_paths=()
+  for f in "${LIB_DIR}"/*.json; do
+    base="$(basename "${f}")"
+    [[ "${base}" == "index.json" ]] && continue
+    lib_fs_paths+=("${base}")
+  done
+
+  # 3a. The index lists exactly the files present.
+  for p in "${lib_index_paths[@]}"; do
+    if [[ ! -f "${LIB_DIR}/${p}" ]]; then
+      echo "FAIL: ${LIB_INDEX} references ${p} but ${LIB_DIR}/${p} does not exist" >&2
+      fail=1
+    fi
+  done
+  for p in "${lib_fs_paths[@]}"; do
+    if ! printf '%s\n' "${lib_index_paths[@]}" | grep -qxF "${p}"; then
+      echo "FAIL: ${LIB_DIR}/${p} exists on disk but is not listed in ${LIB_INDEX}" >&2
+      fail=1
+    fi
+  done
+
+  declare -A seen_slug
+  declare -a prefixes=() prefix_files=()
+  for f in "${LIB_DIR}"/*.json; do
+    base="$(basename "${f}")"
+    [[ "${base}" == "index.json" ]] && continue
+    slug="$(jq -r '.slug' "${f}")"
+
+    # 3b. The slug is the file name and the index's slug for it; the first
+    #     name is the slug.
+    if [[ "${slug}" != "${base%.json}" ]]; then
+      echo "FAIL: ${f}: slug='${slug}' does not match filename stem '${base%.json}'" >&2
+      fail=1
+    fi
+    listed="$(jq -r --arg p "${base}" '.entries[] | select(.path == $p) | .slug' "${LIB_INDEX}")"
+    if [[ -n "${listed}" && "${listed}" != "${slug}" ]]; then
+      echo "FAIL: ${f}: ${LIB_INDEX} lists it as '${listed}', the file says '${slug}'" >&2
+      fail=1
+    fi
+    if [[ "$(jq -r '.names[0]' "${f}")" != "${slug}" ]]; then
+      echo "FAIL: ${f}: names[0] is not the slug" >&2
+      fail=1
+    fi
+
+    # 3c. Slugs are unique.
+    if [[ -n "${seen_slug[${slug}]+_}" ]]; then
+      echo "FAIL: ${f}: slug '${slug}' also in ${seen_slug[${slug}]}" >&2
+      fail=1
+    fi
+    seen_slug[${slug}]="${f}"
+
+    # 3d. Every name but the slug has a source.
+    while IFS= read -r name; do
+      if [[ "$(jq -r --arg n "${name}" '.evidence.alias_sources[$n] // empty' "${f}")" == "" ]]; then
+        echo "FAIL: ${f}: name '${name}' has no source in evidence.alias_sources" >&2
+        fail=1
+      fi
+    done < <(jq -r '.names[1:][]' "${f}")
+
+    prefix="$(jq -r '.banner.prefix // empty' "${f}")"
+    if [[ -n "${prefix}" ]]; then
+      prefixes+=("${prefix}")
+      prefix_files+=("${f}")
+    fi
+  done
+
+  # 3e. No banner prefix equals or begins another.
+  for ((i = 0; i < ${#prefixes[@]}; i++)); do
+    for ((j = i + 1; j < ${#prefixes[@]}; j++)); do
+      a="${prefixes[i]}"
+      b="${prefixes[j]}"
+      if [[ "${b}" == "${a}"* || "${a}" == "${b}"* ]]; then
+        echo "FAIL: prefix '${a}' (${prefix_files[i]}) and '${b}' (${prefix_files[j]}): one equals or begins the other" >&2
+        fail=1
+      fi
+    done
+  done
+  echo "Library invariants checked (${#lib_fs_paths[@]} library entries)."
+fi
+
 if (( fail != 0 )); then
   echo "" >&2
   echo "Cross-field invariants failed. See messages above." >&2

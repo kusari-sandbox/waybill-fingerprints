@@ -48,6 +48,20 @@ npx --yes -p ajv-cli@5 ajv validate \
   --strict=true >/dev/null
 
 echo ""
+echo "=== JSON Schema validation (library entries and index) ==="
+for f in libraries/*.json; do
+  base="$(basename "${f}")"
+  schema="schema/library-entry.v1.json"
+  [[ "${base}" == "index.json" ]] && schema="schema/library-index.v1.json"
+  echo "  ${f}"
+  npx --yes -p ajv-cli@5 ajv validate \
+    -s "${schema}" \
+    -d "${f}" \
+    --spec=draft2020 \
+    --strict=true >/dev/null
+done
+
+echo ""
 echo "=== Cross-field invariants ==="
 bash scripts/validate-invariants.sh
 
