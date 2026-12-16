@@ -41,6 +41,25 @@ the waybill spec directory it came from.
 - **The probe that wrote the `.tsv` files** (`nvd-vendor-cves.py`) stays in
   waybill beside the originals: it reads waybill's source, not `cpe/`.
 
+## The pairs re-probed here, 2026-12-16
+
+`scripts/probe-cpe-dictionary.sh`, run from this repository with no
+arguments and no API key, over the 96 distinct pairs:
+
+- **`probe-2026-12-16.tsv`:** 95 pairs returned a count above 0. One
+  request, `gnu:ed`, timed out and is recorded as `ERR`, so the run exited 1.
+- **`probe-2026-12-16-retry.tsv`:** `gnu:ed` alone, which returned 3.
+- **Controls, both runs:** `openssl:openssl` 387; the fixture pair 0.
+- **Against the recorded counts:** 90 pairs have the same count as
+  `dictionary_entries`. Six have more entries now, none fewer: `gnu:glibc`
+  196 to 201, `gnu:gnutls` 366 to 370, `perl:perl` 614 to 626,
+  `python:python` 651 to 670, `sqlite:sqlite` 372 to 376,
+  `tatsuhiro-t:ngtcp2` 54 to 58.
+
+`cpe/` keeps the counts and dates of the observations it cites; this run
+shows the probe works from here and that every pair is still in the
+dictionary.
+
 ## Probes kept here
 
 - **`scripts/probe-cpe-dictionary.sh`**: asks NVD's dictionary for the
