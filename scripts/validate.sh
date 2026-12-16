@@ -65,9 +65,11 @@ done
 echo ""
 echo "=== JSON Schema validation (own symbol sets) ==="
 for f in symbols/*.json; do
+  schema="schema/symbol-sets.v1.json"
+  [[ "$(basename "${f}")" == "index.json" ]] && schema="schema/symbol-index.v1.json"
   echo "  ${f}"
   npx --yes -p ajv-cli@5 ajv validate \
-    -s schema/symbol-sets.v1.json \
+    -s "${schema}" \
     -d "${f}" \
     --spec=draft2020 \
     --strict=true >/dev/null

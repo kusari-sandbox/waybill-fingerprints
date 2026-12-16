@@ -1,5 +1,8 @@
 {
  "slug": "libelf",
+ "names": [
+  "libelf"
+ ],
  "symbols": [
   {
    "file": "libelf",

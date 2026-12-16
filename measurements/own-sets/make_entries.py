@@ -14,6 +14,9 @@ Usage (from the repository root):
   `required` over the number of symbols, rounded down to four places. The
   builds observed for its library are listed per library file, so a record
   whose library ships two files gets one set for each.
+- An entry with no file in `libraries/` gets `names`: the names its bundled
+  record lists (`record_names`), which installed-library records give the
+  library. An entry with a `libraries/` file takes its names from there.
 - The built-in `openssl` record is not carried over: the OpenSSL entry's
   derived sets replace it (waybill spec 1963, design note section 8).
 """
@@ -62,12 +65,17 @@ def main():
             curated["upstream"] = rec["provenance"]
         files = builds.get(slug) or {DEFAULT_FILE.get(slug, slug if slug.startswith("lib") else "lib" + slug): []}
         share = math.floor(rec["required"] / len(rec["symbols"]) * 10000) / 10000
-        entries[slug] = {"slug": slug, "symbols": [
+        entries[slug] = {"slug": slug}
+        if rec.get("record_names") and not pathlib.Path("libraries", f"{slug}.json").is_file():
+            entries[slug]["names"] = rec["record_names"]
+        entries[slug]["symbols"] = [
             {"file": f, "defined": sorted(rec["symbols"]), "min_share": share, "curated": curated, "builds": b}
-            for f, b in sorted(files.items())]}
+            for f, b in sorted(files.items())]
     out = pathlib.Path("symbols")
     out.mkdir(exist_ok=True)
     for old in out.glob("*.json"):
+        if old.name == "index.json":
+            continue
         # `versions` is scripts/derive_versions.py's, not derived here.
         kept = json.loads(old.read_text()).get("versions")
         if kept and old.stem in entries:

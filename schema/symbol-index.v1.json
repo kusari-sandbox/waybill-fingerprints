@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kusari-sandbox/waybill-fingerprints/schema/symbol-index.v1.json",
+  "title": "symbols/index.json (format 1)",
+  "description": "The entries of symbols/, one file each, and nothing else. version is the format version. scripts/derive_symbols.py checks it against the files present.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slug",
+          "path"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.+-]*$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.+-]*\\.json$"
+          }
+        }
+      }
+    }
+  }
+}

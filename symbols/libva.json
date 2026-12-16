@@ -1,5 +1,8 @@
 {
  "slug": "libva",
+ "names": [
+  "libva"
+ ],
  "symbols": [
   {
    "file": "libva",

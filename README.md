@@ -61,6 +61,7 @@ A third kind is being prepared and is read by no waybill release yet:
 │   ├── openssl.json                         # One record per library
 │   └── …
 ├── symbols/
+│   ├── index.json                           # Lists the entry files (format version 1)
 │   ├── openssl.json                         # One file per entry: its own symbol sets
 │   └── …
 ├── observations/
@@ -75,7 +76,8 @@ A third kind is being prepared and is read by no waybill release yet:
 │   ├── library-index.v1.json                # JSON Schema for `libraries/index.json`
 │   ├── fingerprint-record.v1.json           # JSON Schema for `corpus/<library>.json`
 │   ├── index.v1.json                        # JSON Schema for `corpus/index.json`
-│   └── symbol-sets.v1.json                  # JSON Schema for `symbols/<slug>.json`
+│   ├── symbol-sets.v1.json                  # JSON Schema for `symbols/<slug>.json`
+│   └── symbol-index.v1.json                 # JSON Schema for `symbols/index.json`
 ├── scripts/
 │   ├── validate.sh                          # Local pre-flight validator (matches CI)
 │   ├── derive_symbols.py                    # Regenerates and checks `symbols/`

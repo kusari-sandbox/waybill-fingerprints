@@ -1,5 +1,8 @@
 {
  "slug": "numactl",
+ "names": [
+  "numa"
+ ],
  "symbols": [
   {
    "file": "libnuma",

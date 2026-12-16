@@ -16,6 +16,9 @@ SHA-256 of the binary it was read from. A set with a `curated` block is not
 derived: its `defined` was chosen by hand, and its builds, if any, only take
 part in other entries' subtraction.
 
+`symbols/index.json` lists the entry files: `--write` regenerates it, and
+the check fails when it is not exactly the files present, in slug order.
+
 The check fails when:
 - a derived `defined` differs from what its builds give, or is empty;
 - two entries' sets share a symbol;
@@ -35,7 +38,12 @@ LISTS = pathlib.Path("observations/symbols")
 
 
 def load_entries(directory=SYMBOLS):
-    return {p.stem: json.loads(p.read_text()) for p in sorted(pathlib.Path(directory).glob("*.json"))}
+    return {p.stem: json.loads(p.read_text()) for p in sorted(pathlib.Path(directory).glob("*.json"))
+            if p.name != "index.json"}
+
+
+def index_of(entries):
+    return {"version": 1, "entries": [{"slug": slug, "path": f"{slug}.json"} for slug in sorted(entries)]}
 
 
 def read_list(sha, lists=LISTS):
@@ -81,6 +89,11 @@ def main():
                     problems.append(f"{slug} {s['file']}: no symbol list for build {b['sha256']}")
                 elif owner_of_build.setdefault(b["sha256"], slug) != slug:
                     problems.append(f"build {b['sha256']} is listed under {owner_of_build[b['sha256']]} and {slug}")
+    index = SYMBOLS / "index.json"
+    if a.write:
+        index.write_text(json.dumps(index_of(entries), indent=2) + "\n")
+    elif not index.is_file() or json.loads(index.read_text()) != index_of(entries):
+        problems.append("symbols/index.json does not list exactly the entry files present, in slug order")
     if problems:
         print("\n".join("FAIL: " + p for p in problems), file=sys.stderr)
         return 1

@@ -1,5 +1,9 @@
 {
  "slug": "zstd",
+ "names": [
+  "libzstd",
+  "zstd"
+ ],
  "symbols": [
   {
    "file": "libzstd",

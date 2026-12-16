@@ -1,5 +1,8 @@
 {
  "slug": "libcap",
+ "names": [
+  "libcap"
+ ],
  "symbols": [
   {
    "file": "libcap",

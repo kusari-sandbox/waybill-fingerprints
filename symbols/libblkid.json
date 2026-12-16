@@ -1,5 +1,8 @@
 {
  "slug": "libblkid",
+ "names": [
+  "blkid"
+ ],
  "symbols": [
   {
    "file": "libblkid",

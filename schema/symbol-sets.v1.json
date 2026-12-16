@@ -12,6 +12,13 @@
       "pattern": "^[a-z0-9][a-z0-9.+-]*$",
       "description": "The library entry this belongs to; equals the file name."
     },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^\\S+$" },
+      "description": "The names installed-library records (pkg-config modules, CMake packages) give this library. Needed by a library with no libraries/ entry, whose names would otherwise come from there."
+    },
     "symbols": {
       "type": "array",
       "minItems": 1,
