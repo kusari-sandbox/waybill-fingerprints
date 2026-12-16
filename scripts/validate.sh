@@ -90,6 +90,25 @@ python3 -I -B measurements/versions/placement.py
 git diff --exit-code -- measurements/versions/placement.json measurements/versions/placement.md
 
 echo ""
+echo "=== JSON Schema validation (CPE pairs) ==="
+for f in cpe/*.json; do
+  schema="schema/cpe-entry.v1.json"
+  [[ "$(basename "${f}")" == "index.json" ]] && schema="schema/cpe-index.v1.json"
+  echo "  ${f}"
+  npx --yes -p ajv-cli@5 ajv validate \
+    -s "${schema}" \
+    -d "${f}" \
+    --spec=draft2020 \
+    --strict=true >/dev/null
+done
+
+echo ""
+echo "=== CPE pairs: evidence, and what the checker catches ==="
+python3 -I -B scripts/check_cpe.py
+python3 -I -B measurements/cpe/mutations.py
+git diff --exit-code -- measurements/cpe/mutations.md
+
+echo ""
 echo "=== Cross-field invariants ==="
 bash scripts/validate-invariants.sh
 

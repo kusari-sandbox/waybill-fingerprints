@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kusari-sandbox/waybill-fingerprints/schema/cpe-entry.v1.json",
+  "title": "A component name's CPE pairs (cpe/<slug>.json)",
+  "description": "The NVD vendor and product pairs for the pkg:generic component named <slug> (waybill spec 1967). The first pair is the primary CPE; the rest are secondary candidates. The CPE's version is the component's own. Identifiers and their dictionary evidence only: no vulnerability data. scripts/check_cpe.py checks every pair against its evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "pairs"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.+-]*$",
+      "description": "The component name; equals the file name."
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/pair" }
+    }
+  },
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vendor", "product", "dictionary_entries", "observed", "dictionary_evidence", "title_evidence"],
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "NVD's vendor, as its CPE dictionary spells it. Usually not the component name."
+        },
+        "product": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "NVD's product."
+        },
+        "dictionary_entries": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The number of entries NVD's CPE dictionary held for cpe:2.3:a:<vendor>:<product> on the day observed. It equals the count in dictionary_evidence."
+        },
+        "observed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of that observation."
+        },
+        "dictionary_evidence": {
+          "type": "string",
+          "pattern": "^measurements/cpe/[A-Za-z0-9._/-]+$",
+          "description": "The committed file that records the count: tab-separated, under a `# product<TAB>vendor<TAB>dictionary-entries` header."
+        },
+        "title_evidence": {
+          "type": "string",
+          "pattern": "^measurements/cpe/[A-Za-z0-9._/-]+$",
+          "description": "The committed file holding the `=== <product> (` title query, which shows the pair names this software and not a namesake."
+        }
+      }
+    }
+  }
+}

@@ -171,6 +171,45 @@ this directory yet; it stays beside `libraries/` until one does.
   `python3 -I -B measurements/versions/placement.py`, and commit what
   changes.
 
+## CPE pairs
+
+`cpe/<slug>.json` gives the NVD vendor and product pairs for the
+`pkg:generic` component named `<slug>` (waybill spec 1967). The first pair
+is the primary CPE; the rest are secondary candidates. A wrong pair fails
+silently: a CPE matcher finds nothing, which looks the same as a clean
+component. So a pair is added only with its observation.
+
+- **Find the vendor by asking, never by assuming** it equals the name. It
+  usually does not: `bash` is `gnu`, `libxml2` is `xmlsoft`, `expat` is
+  `libexpat_project`.
+- **Probe the pair:** `scripts/probe-cpe-dictionary.sh <vendor>:<product>`
+  prints NVD's dictionary entry count, with a positive and a negative
+  control. A pair with 0 entries cannot be added.
+- **Read the titles:** `python3 -I -B measurements/cpe/cpe-titles.py
+  <product>` prints the titles NVD gives the name under each vendor. The
+  titles decide, not the count: a name can be in the dictionary many times
+  over and never be this software.
+- **Commit both observations** under `measurements/cpe/<directory>/` and
+  cite them on the pair:
+  - `dictionary_evidence`: a tab-separated file under the header
+    `# product<TAB>vendor<TAB>dictionary-entries`, holding the count
+    recorded as `dictionary_entries`;
+  - `title_evidence`: the file holding the `=== <product> (` title query;
+  - `observed`: the date of the probe.
+- **Several vendors:** list first the one NVD's records cite most.
+- **Add the file to `cpe/index.json`,** which is sorted by slug.
+- **Identifiers only.** No field, identifier or count about
+  vulnerabilities belongs in `cpe/`.
+- **Rejected names** are in `measurements/cpe/rejected.json`, each with its
+  reason: `ninja`, `cmake`, `libxcrypt`, `warp` and `cmark-gfm` are all in
+  NVD's dictionary as other software. The checker refuses an entry for any
+  of them. A name rejected after its titles were read is added there.
+- **Names stay unambiguous.** No name may be a slug in `cpe/`, `libraries/`
+  or `symbols/` and also a name another library lists: waybill looks a
+  component up by its own name first, then by the one library listing it.
+- **CI runs** `scripts/check_cpe.py`, and `measurements/cpe/mutations.py`,
+  which breaks the data one rule at a time and must see the checker fail.
+
 ## Updating an existing library
 
 Same flow — modify the existing `corpus/<library>.json`. PRs that LOOSEN `min_symbols` (allow MORE false positives) get extra scrutiny; PRs that TIGHTEN it are easier to merge.

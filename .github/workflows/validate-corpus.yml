@@ -119,5 +119,33 @@ jobs:
           python3 -I -B measurements/versions/placement.py
           git diff --exit-code -- measurements/versions/placement.json measurements/versions/placement.md
 
+      - name: Schema-validate CPE pairs
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(cpe/*.json)
+          [ "${#files[@]}" -gt 1 ] || { echo "no cpe/*.json"; exit 1; }
+          [ -f cpe/index.json ] || { echo "no cpe/index.json"; exit 1; }
+          for f in "${files[@]}"; do
+            schema=schema/cpe-entry.v1.json
+            [[ "$(basename "${f}")" == "index.json" ]] && schema=schema/cpe-index.v1.json
+            echo "::group::${f}"
+            ajv validate \
+              --spec=draft2020 \
+              --strict=true \
+              -s "${schema}" \
+              -d "${f}"
+            echo "::endgroup::"
+          done
+
+      - name: Every CPE pair matches its committed evidence
+        run: python3 -I -B scripts/check_cpe.py
+
+      - name: The CPE checker catches each fault it is meant to
+        run: |
+          set -euo pipefail
+          python3 -I -B measurements/cpe/mutations.py
+          git diff --exit-code -- measurements/cpe/mutations.md
+
       - name: Cross-field invariants
         run: bash scripts/validate-invariants.sh

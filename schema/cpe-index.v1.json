@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kusari-sandbox/waybill-fingerprints/schema/cpe-index.v1.json",
+  "title": "cpe/index.json (format 1)",
+  "description": "The entries of cpe/, one file each, sorted by slug, and nothing else. version is the format version. scripts/check_cpe.py checks it against the files present.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "entries"],
+  "properties": {
+    "version": { "const": 1 },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "path"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.+-]*$" },
+          "path": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.+-]*\\.json$" }
+        }
+      }
+    }
+  }
+}
