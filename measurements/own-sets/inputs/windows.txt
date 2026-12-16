@@ -1,0 +1,73 @@
+git version 2.56.1.windows.2
+roots: system32-dlls=D:\a\_temp/system32-dlls|git=/c/Program Files/Git|strawberry=/c/Strawberry|openssl=/c/Program Files/OpenSSL
+== git: 243 DLLs
+/c/Program Files/Git/ucrt64/bin/libcrypto-4-x64.dll
+/c/Program Files/Git/ucrt64/bin/libcurl-4.dll
+/c/Program Files/Git/ucrt64/bin/libcurl-openssl-4.dll
+/c/Program Files/Git/ucrt64/bin/libexpat-1.dll
+/c/Program Files/Git/ucrt64/bin/liblzma-5.dll
+/c/Program Files/Git/ucrt64/bin/libpcre2-8-0.dll
+/c/Program Files/Git/ucrt64/bin/libpcre2-posix-3.dll
+/c/Program Files/Git/ucrt64/bin/libssl-4-x64.dll
+/c/Program Files/Git/ucrt64/bin/libz-1.dll
+/c/Program Files/Git/ucrt64/bin/libzstd.dll
+/c/Program Files/Git/ucrt64/bin/zlib1.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libcrypto-4-x64.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libcurl-4.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libcurl-openssl-4.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libexpat-1.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/liblzma-5.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libpcre2-8-0.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libpcre2-posix-3.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libssl-4-x64.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libz-1.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/libzstd.dll
+/c/Program Files/Git/ucrt64/libexec/git-core/zlib1.dll
+/c/Program Files/Git/usr/bin/msys-crypto-4.dll
+/c/Program Files/Git/usr/bin/msys-expat-1.dll
+/c/Program Files/Git/usr/bin/msys-hcrypto-4.dll
+/c/Program Files/Git/usr/bin/msys-lzma-5.dll
+/c/Program Files/Git/usr/bin/msys-pcre2-8-0.dll
+/c/Program Files/Git/usr/bin/msys-sqlite3-0.dll
+/c/Program Files/Git/usr/bin/msys-ssl-4.dll
+/c/Program Files/Git/usr/bin/msys-zstd-1.dll
+/c/Program Files/Git/usr/lib/perl5/core_perl/auto/Compress/Raw/Zlib/Zlib.dll
+/c/Program Files/Git/usr/lib/perl5/vendor_perl/auto/Net/SSLeay/SSLeay.dll
+== strawberry: 279 DLLs
+/c/Strawberry/c/bin/libcrypto-3-x64__.dll
+/c/Strawberry/c/bin/libcurl-4.dll
+/c/Strawberry/c/bin/libexpat-1.dll
+/c/Strawberry/c/bin/libexpat-1__.dll
+/c/Strawberry/c/bin/liblzma-5.dll
+/c/Strawberry/c/bin/liblzma-5__.dll
+/c/Strawberry/c/bin/libpcre-1.dll
+/c/Strawberry/c/bin/libssl-3-x64__.dll
+/c/Strawberry/c/bin/libzstd.dll
+/c/Strawberry/c/bin/zlib1.dll
+/c/Strawberry/c/bin/zlib1__.dll
+/c/Strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.2.0/libzstd.dll
+/c/Strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.2.0/zlib1.dll
+/c/Strawberry/c/x86_64-w64-mingw32/bin/libzstd.dll
+/c/Strawberry/c/x86_64-w64-mingw32/bin/zlib1.dll
+/c/Strawberry/perl/lib/auto/Compress/Raw/Zlib/Zlib.xs.dll
+/c/Strawberry/perl/vendor/lib/auto/Compress/Raw/Lzma/Lzma.xs.dll
+/c/Strawberry/perl/vendor/lib/auto/Compress/unLZMA/unLZMA.xs.dll
+/c/Strawberry/perl/vendor/lib/auto/Crypt/SSLeay/SSLeay.xs.dll
+/c/Strawberry/perl/vendor/lib/auto/DBD/SQLite/SQLite.xs.dll
+/c/Strawberry/perl/vendor/lib/auto/Net/SSLeay/SSLeay.xs.dll
+/c/Strawberry/perl/vendor/lib/auto/XML/Parser/Expat/Expat.xs.dll
+== openssl: 18 DLLs
+/c/Program Files/OpenSSL/bin/libcrypto-3-x64.dll
+/c/Program Files/OpenSSL/bin/libssl-3-x64.dll
+/c/Program Files/OpenSSL/bin/ossltest.dll
+/c/Program Files/OpenSSL/libcrypto-3-x64.dll
+/c/Program Files/OpenSSL/libssl-3-x64.dll
+/c/Program Files/OpenSSL/tests/fuzz/libcrypto-3-x64.dll
+/c/Program Files/OpenSSL/tests/fuzz/libssl-3-x64.dll
+/c/Program Files/OpenSSL/tests/libcrypto-3-x64.dll
+/c/Program Files/OpenSSL/tests/libssl-3-x64.dll
+/c/Program Files/LLVM/bin/llvm-readobj
+grpcio-1.51.3 22bdfac4f7f27acdd4da359b5e7e1973dc74bf1ed406729b07d0759fde2f064b  grpcio-1.51.3-cp39-cp39-win_amd64.whl (METADATA Version 1.51.3)
+grpcio-1.62.3 582bd03e9c3d1bd1162eb51fa0f1a35633d66e73f4f36702d3b8484a8b45eda7  grpcio-1.62.3-cp39-cp39-win_amd64.whl (METADATA Version 1.62.3)
+grpcio-1.80.1 061e6df6d00e92bf1f1fb5489b78dedc4c35e47ee3a00d37807ba2ee4f25e782  grpcio-1.80.1-cp39-cp39-win_amd64.whl (METADATA Version 1.80.1)
+electron-45.7.0 911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82  electron-v45.7.0-win32-x64.zip (version file 45.7.0)

@@ -1,0 +1,9 @@
+libressl 4.4.1
+openssl@3 3.5.10
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+grpcio-1.51.3 30e09b5e0531685e176f49679b6a3b190762cc225f4565e55a899f5e14b3aa62  grpcio-1.51.3-cp39-cp39-macosx_10_10_universal2.whl (METADATA Version 1.51.3) thinned=1
+grpcio-1.62.3 059444f0ed5dba73ab7dd0ee7e8e6b606df4130d2b0a9f010f84da4ab9f6c2d8  grpcio-1.62.3-cp39-cp39-macosx_10_10_universal2.whl (METADATA Version 1.62.3) thinned=1
+grpcio-1.80.1 e0695d41db2047d813621c2f977fd12ab34761f6e6248fedcc9d9043ce460b33  grpcio-1.80.1-cp39-cp39-macosx_11_0_universal2.whl (METADATA Version 1.80.1) thinned=1
+electron-45.7.0 6ccded869a1211225ae94258a0988429fe02aedbdafd979e09fb91c9445a01b3  electron-v45.7.0-darwin-arm64.zip (version file 45.7.0)

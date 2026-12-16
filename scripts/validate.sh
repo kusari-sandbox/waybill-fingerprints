@@ -5,6 +5,7 @@
 #
 # Requires:
 #   - jq (cross-platform)
+#   - python3 (standard library only)
 #   - npx + ajv-cli (Node.js) — bundled via `npm install -g ajv-cli`
 #     or via `npx --yes -p ajv-cli@5 ajv ...`
 #
@@ -60,6 +61,24 @@ for f in libraries/*.json; do
     --spec=draft2020 \
     --strict=true >/dev/null
 done
+
+echo ""
+echo "=== JSON Schema validation (own symbol sets) ==="
+for f in symbols/*.json; do
+  echo "  ${f}"
+  npx --yes -p ajv-cli@5 ajv validate \
+    -s schema/symbol-sets.v1.json \
+    -d "${f}" \
+    --spec=draft2020 \
+    --strict=true >/dev/null
+done
+
+echo ""
+echo "=== Own symbol sets: derivation, disjointness, margins ==="
+python3 -I -B scripts/derive_symbols.py
+python3 -I -B measurements/own-sets/h1_known_answer.py
+python3 -I -B measurements/own-sets/margins.py
+git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md
 
 echo ""
 echo "=== Cross-field invariants ==="

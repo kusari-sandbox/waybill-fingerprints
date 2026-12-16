@@ -1,0 +1,49 @@
+efeb6b07211030d0dea0f89e15017fe269f80c8811e22b61799bfb32b0c8bc5a  /mnt/work/sdk.tar.gz
+postgres16 docker.io/library/postgres@sha256:4c9405bdf36a7a96c5637acec4b39545681f0d2154a7b1e622890607aad6bf56 owners=13182
+bullseye docker.io/library/debian@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9 owners=8622
+alpine-3.12 docker.io/library/alpine@sha256:c75ac27b49326926b803b9ed43bf088bc220d22556de1bc5f72d742c91398f69 libressl3.1-libcrypto	3.1.2-r0 libssl1.1	1.1.1n-r0 zlib	1.2.12-r0 
+alpine-3.16 docker.io/library/alpine@sha256:452e7292acee0ee16c332324d7de05fa2c99f9994ecc9f0779c602916a672ae4 libressl3.5-libcrypto	3.5.3-r0 libssl1.1	1.1.1w-r1 zlib	1.2.12-r3 
+alpine-3.18 docker.io/library/alpine@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604979713c2d4f libressl3.7-libcrypto	3.7.3-r0 libssl3	3.1.8-r0 zlib	1.2.13-r1 
+alpine-3.20 docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc libressl3.8-libcrypto	3.8.4-r0 libssl3	3.3.7-r0 zlib	1.3.2-r0 
+alpine-3.22 docker.io/library/alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f libressl4.1-libcrypto	4.1.2-r0 libssl3	3.5.9-r0 zlib	1.3.2-r1 
+5a86010e17484a0e7814d4976d21605fc8d75a4fa76dd8d02afa5aae61442099  /mnt/work/debs/android-libboringssl_14.0.0+r11-4build1_amd64.deb
+boringssl-debian-11 docker.io/library/debian@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9 10.0.0+r36-1 1d61bb0ccf7a2b1dc7eea79a2d802e9cb420633df00b0281241d28f53588f24e
+boringssl-debian-12 docker.io/library/debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 13.0.0+r24-2 638b90834022a5dfe46c13778481d1d22b9b54eabee26a7bddf83253c14c009b
+boringssl-debian-13 docker.io/library/debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 14.0.0+r45-2 f139f5a5192f7dc3b5442976523c505e1ff2b900336ad654d07a91a517939aaa
+boringssl-debian-sid docker.io/library/debian@sha256:06889db0e48042b40d026b4505858812e4cb29f5cf7822189bb5be6522b4bee0 14.0.0+r45-3+b2 2de196e078f4ab43156262bc5d10c8706557cb1297d47e6a9801f580c7ddef6b
+boringssl-ubuntu-22.04 docker.io/library/ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb 10.0.0+r36-1 adf6a80d6346e89663998e6bbd57be89b732ea02719e2f7719397d986cdfd4ec
+boringssl-ubuntu-24.04 docker.io/library/ubuntu@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 14.0.0+r11-4build1 5a86010e17484a0e7814d4976d21605fc8d75a4fa76dd8d02afa5aae61442099
+boringssl-ubuntu-25.10 docker.io/library/ubuntu@sha256:7cc5e35f6567ee8c66d2abb4aab0fd866669e6207c237c3a8f0947a5c7f17092 14.0.0+r45-2 754d32ea24ab6e6977eedc9f1db629c77b284aac3cc6b184d8ad31ddb60c2299
+boringssl-ubuntu-26.04 docker.io/library/ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd 14.0.0+r45-3 fc09bb1f86e4c19b942d7c598d8093dc270da3f0e228331d484d98e1739a923e
+static 3bdcb7f589145be49a5fadfa042ba8302d31e8c2db52c2600e89fc1c17d87cbb  ./shared/libcrypto.so.3
+static 3bdcb7f589145be49a5fadfa042ba8302d31e8c2db52c2600e89fc1c17d87cbb  ./shared/libcrypto.so.3-stripped
+static fe2c7a1a9dda3d9286ec0971c8f5bdbdfd0fd6f5dcafd0c5bebbd27514e96b39  ./shared/libz.so.1.4
+static fe2c7a1a9dda3d9286ec0971c8f5bdbdfd0fd6f5dcafd0c5bebbd27514e96b39  ./shared/libz.so.1.4-stripped
+static fe0957d2ab4085a307dd5f2a0c1de71959b1e2b3e15bdb0b71f6c2434a0bff1a  ./waybill-fixture-static-sha256
+static 0d539e27a7ad463ffe828c3667ff5981fb9674332c8f19ec6986932116282aa0  ./waybill-fixture-static-sha256-stripped
+static 486c13661ca5a001147ac3e0f01b6ed67b570892264f53b5a175b45a9a0e9291  ./waybill-fixture-static-tls
+static 06fc31adb7e545060d87f02846c325ecdb4e7e09123359247bd71d670d11a345  ./waybill-fixture-static-tls-stripped
+static 471cb9eb905f082f5837a796c5a32b9f630c76a12a2ef026fb9029091630898d  ./waybill-fixture-static-zlib
+static 1ece32216d83adb101997ff451c22aabea3121ccb937c4d6aeb278ed39cfac3c  ./waybill-fixture-static-zlib-stripped
+static-libressl 38ec6b09214544b49bdbedc5434ac3d1c6fb124ae3d48ecdd0bea340789b8a0b  ./waybill-fixture-static-sha256
+static-libressl aaf104b51c0cbf7ad7a3de4dc1b467d3c735e76858220b5b1526db9e3dea003a  ./waybill-fixture-static-sha256-stripped
+static-libressl b8a8d59a4b50e7eb67d139dfd787f09f7931375ccd0faea08b055bc35a1198e7  ./waybill-fixture-static-tls
+static-libressl 3b5424ef0257365a3eb2b1bbb3e5ab7145e2ca3e6fb7f0b1c4292a4e58936a1f  ./waybill-fixture-static-tls-stripped
+static-boringssl-0.20240913.0 5a0e4cafa1bc072d228731a8b0fcaa83c6ed04af0ebb2aded5999ba085b0a95d  ./shared/libcrypto.so
+static-boringssl-0.20240913.0 07650c3af7f0396fee8811a2ffe6518acb2a5e9b3e798a2057f09aadc40d3f9f  ./shared/libssl.so
+static-boringssl-0.20240913.0 5ad76173edb7c20bbdca08b73cc4f76b0e9ba2d7dd1376e127a4ff3d33e7b623  ./waybill-fixture-static-sha256
+static-boringssl-0.20240913.0 a608d85723fe49988f79692256ce0339dc92cd340522cb79d825ced8eae1f7c5  ./waybill-fixture-static-sha256-stripped
+static-boringssl-0.20240913.0 f84f3c897f77c764598f7cf22b0d2beba1befd7a7803e634dc8547256cc3533a  ./waybill-fixture-static-tls
+static-boringssl-0.20240913.0 df41552c69c632355fdaa45584a90890ee1c4b8bedcdb8f7c937ffde46594b70  ./waybill-fixture-static-tls-stripped
+static-boringssl-0.20261208.0 41379ea2809a777e41959e2c187fbd9937c837d47c7ce3f6500efd9a19995ae8  ./shared/libcrypto.so
+static-boringssl-0.20261208.0 d304a2fa6a237cfecb166eb4109a0b1185a5349596dbbc765ce61b234ecb24e0  ./shared/libssl.so
+static-boringssl-0.20261208.0 070b21004e424165f1759206147a9b0c12af49645279e2b6ac73ca97c995f8ac  ./waybill-fixture-static-sha256
+static-boringssl-0.20261208.0 951be37173bda6b5194ddf4e689c95c55fea623e2ac89b4055956ec1dc84c6c9  ./waybill-fixture-static-sha256-stripped
+static-boringssl-0.20261208.0 5daf7f4314816d3d9098413da00b6379285149ea5dff93401a1d793d685a1378  ./waybill-fixture-static-tls
+static-boringssl-0.20261208.0 08d3052196ab9dce4de0ed087083143a127be982c9dab0fa4ecab87ec9d9c83f  ./waybill-fixture-static-tls-stripped
+grpcio-1.51.3 f7a0d0bf44438869d307f85a54f25a896ad6b4b0ca12370f76892ad732928d87  grpcio-1.51.3-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (METADATA Version 1.51.3)
+grpcio-1.62.3 f2ff8ac447765e173842b554b31307b98b3bb1852710903ebb936e7efb7df6e5  grpcio-1.62.3-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (METADATA Version 1.62.3)
+grpcio-1.80.1 c87817d7280b2a648ac817fa7869ce677ce8a7928edf0c2ee60db8c1518fc908  grpcio-1.80.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (METADATA Version 1.80.1)
+electron-45.7.0 12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d  electron-v45.7.0-linux-x64.zip (version file 45.7.0)
+VERSION_ID="24.04"
+ID=ubuntu

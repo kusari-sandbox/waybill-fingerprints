@@ -78,5 +78,33 @@ jobs:
             -s schema/library-index.v1.json \
             -d libraries/index.json
 
+      - name: Schema-validate own symbol sets
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(symbols/*.json)
+          [ "${#files[@]}" -gt 0 ] || { echo "no symbols/*.json"; exit 1; }
+          for f in "${files[@]}"; do
+            echo "::group::${f}"
+            ajv validate \
+              --spec=draft2020 \
+              --strict=true \
+              -s schema/symbol-sets.v1.json \
+              -d "${f}"
+            echo "::endgroup::"
+          done
+
+      - name: Own symbol sets regenerate from their builds, and no two entries share a symbol
+        run: python3 -I -B scripts/derive_symbols.py
+
+      - name: The derivation reproduces spec 1963's sets
+        run: python3 -I -B measurements/own-sets/h1_known_answer.py
+
+      - name: The committed margins are what the probe gives
+        run: |
+          set -euo pipefail
+          python3 -I -B measurements/own-sets/margins.py
+          git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md
+
       - name: Cross-field invariants
         run: bash scripts/validate-invariants.sh

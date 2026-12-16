@@ -1,7 +1,7 @@
-# Contributing to mikebom-fingerprints
+# Contributing to waybill-fingerprints
 
 Thank you for considering a contribution. This corpus's strength is
-its breadth — every library you add lets mikebom identify one more
+its breadth — every library you add lets waybill identify one more
 piece of the static-link supply chain.
 
 ## Adding a new library
@@ -17,12 +17,14 @@ The fingerprint approach works when:
 - The library is meaningfully present in real-world binaries via
   static linking (look at `ldd` output: dynamically-linked-only
   libraries are already identified via the existing dynamic-linkage
-  reader in mikebom-cli).
+  reader in waybill).
 
 The fingerprint approach does NOT work well when:
 
-- The library deliberately matches another's ABI (e.g., BoringSSL ↔
-  OpenSSL — same symbol names; can't disambiguate).
+- The record lists symbols a fork also defines. OpenSSL, LibreSSL and
+  BoringSSL share most of their API, so a hand-picked list of common
+  functions matches all three. Each fork's *own* symbols do tell them
+  apart; see "Own symbol sets" below.
 - The public API is huge with no stable 10-symbol slice (LLVM is
   a canonical example — too many entry points across too many
   sub-libraries).
@@ -112,7 +114,7 @@ PR body template:
 <library name> — link to upstream homepage
 
 ## Rationale
-Why mikebom should identify this library (real-world prevalence, supply-chain interest).
+Why waybill should identify this library (real-world prevalence, supply-chain interest).
 
 ## Symbol selection
 - N symbols included; min_symbols=K.
@@ -120,7 +122,7 @@ Why mikebom should identify this library (real-world prevalence, supply-chain in
 - Version range: <hint>.
 
 ## Verification
-Show a binary you confirmed mikebom can identify via this record (binary name + `readelf --dyn-syms` output excerpt).
+Show a binary you confirmed waybill can identify via this record (binary name + `readelf --dyn-syms` output excerpt).
 ```
 
 CI runs:
@@ -130,6 +132,33 @@ CI runs:
 3. `(library, variant)` uniqueness check against existing corpus.
 
 A reviewer (currently the maintainers; eventually a rotating set) approves; CI must be green; merge.
+
+## Own symbol sets
+
+`symbols/<slug>.json` holds the symbol evidence of waybill's spec 1963: for
+each library file, the entry's *own* symbols, those every observed build
+defines and no build of another entry defines. No released waybill reads
+this directory yet; it stays beside `libraries/` until one does.
+
+- **A derived set is never edited by hand.** Its `defined` is computed from
+  the builds it lists. Each build names a symbol list,
+  `observations/symbols/<sha256>.txt`, read from the binary by `readelf`,
+  `nm` or `llvm-readobj` in the `census-1963` workflow of
+  `kusari-sandbox/waybill-fixture-therock-sdk`.
+- **To add a build or an entry:** add its symbol list and its line in
+  `observations/index.json` (`measurements/own-sets/extract.py` writes both
+  from a census run), list the build in the set, then run
+  `python3 -I -B scripts/derive_symbols.py --write`. Adding a build to one
+  entry can shrink another entry's set; commit every file the tool changes.
+- **What says which library a build is** must not be its symbols: the
+  package manager's database, a Homebrew keg, the file's own version
+  banner, or the upstream tag a control was built from.
+- **CI runs** `scripts/derive_symbols.py`, which fails when a `defined`
+  differs from what its builds give or when two entries share a symbol, and
+  re-runs `measurements/own-sets/margins.py`, which must reproduce the
+  committed margins.
+- **A curated set** (`curated` block) carries one of waybill's existing
+  records unchanged, with the record as its provenance.
 
 ## Updating an existing library
 
@@ -144,7 +173,7 @@ Open an issue first explaining the rationale (the library is identified more rel
 The schema is versioned by filename (`fingerprint-record.v1.json`, future `v2`). Breaking schema changes:
 
 1. Land `fingerprint-record.v2.json` alongside `v1`.
-2. Coordinate with mikebom-cli maintainers — mikebom-cli MUST handle both schemas before any v2 records merge.
+2. Coordinate with waybill maintainers — waybill MUST handle both schemas before any v2 records merge.
 3. Migrate corpus files to v2 in a follow-up PR.
 4. Eventually deprecate v1.
 
@@ -153,5 +182,5 @@ This is significant work; coordinate via issue first.
 ## Code of conduct
 
 This repository follows the same standards of conduct as the upstream
-[mikebom](https://github.com/kusari-sandbox/mikebom) project. Be kind;
+[waybill](https://github.com/kusari-oss/waybill) project. Be kind;
 review patiently; assume good faith.
