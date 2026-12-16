@@ -1,0 +1,95 @@
+{
+ "schema": "ledgers/v1",
+ "ledgers": [
+  {
+   "series": "1.1",
+   "tag": "OpenSSL_1_1_1w",
+   "commit": "e04bd3433fd84e1861bf258ea37928d9845e6a86",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/e04bd3433fd84e1861bf258ea37928d9845e6a86/util/libcrypto.num",
+   "path": "OpenSSL_1_1_1w/libcrypto.num",
+   "sha256": "4ce1907d53f783902093eea555b2c7808b523ae0f17058a5b5fb093100d6772e",
+   "bytes": 325733
+  },
+  {
+   "series": "3.0",
+   "tag": "openssl-3.0.22",
+   "commit": "a279090b9cd6b682a5a178410765a63e619fa2d9",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/a279090b9cd6b682a5a178410765a63e619fa2d9/util/libcrypto.num",
+   "path": "openssl-3.0.22/libcrypto.num",
+   "sha256": "2009b2dd995ba21e9d127aca84a4feb4578d718368545461f06058710c8dd84a",
+   "bytes": 392204
+  },
+  {
+   "series": "3.1",
+   "tag": "openssl-3.1.8",
+   "commit": "77e6daafbad639584e1e4877172b3f9a777966dd",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/77e6daafbad639584e1e4877172b3f9a777966dd/util/libcrypto.num",
+   "path": "openssl-3.1.8/libcrypto.num",
+   "sha256": "523ba40f1e7a98f089f9c7a810f18c1aa12d42d9da37a7b746f79c095a19ca22",
+   "bytes": 392711
+  },
+  {
+   "series": "3.2",
+   "tag": "openssl-3.2.6",
+   "commit": "86874e2ee18ccc14aa518bffa178ebada9c66c86",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/86874e2ee18ccc14aa518bffa178ebada9c66c86/util/libcrypto.num",
+   "path": "openssl-3.2.6/libcrypto.num",
+   "sha256": "3f1b7d1896135555fc82b8daa3bf6412b46b86fbd5e22c5ba64bded11218535b",
+   "bytes": 399806
+  },
+  {
+   "series": "3.3",
+   "tag": "openssl-3.3.7",
+   "commit": "204165c1550d3aa0f49395af654124cec2bbabf9",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/204165c1550d3aa0f49395af654124cec2bbabf9/util/libcrypto.num",
+   "path": "openssl-3.3.7/libcrypto.num",
+   "sha256": "a2fd80211337fd5e52b2c1eb414613416c9d3ea3a9f55cd815829a362168719c",
+   "bytes": 400649
+  },
+  {
+   "series": "3.4",
+   "tag": "openssl-3.4.8",
+   "commit": "e72c946f6f6d94c8ba5119acb25340b7b6b2073f",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/e72c946f6f6d94c8ba5119acb25340b7b6b2073f/util/libcrypto.num",
+   "path": "openssl-3.4.8/libcrypto.num",
+   "sha256": "61554895eeec05ae4740191bfebbe5af40f5d44699d16e02114c0814c886dfcb",
+   "bytes": 413489
+  },
+  {
+   "series": "3.5",
+   "tag": "openssl-3.5.10",
+   "commit": "938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/938b2b47eb2a7c2d12fd0f23aa14b560249883ca/util/libcrypto.num",
+   "path": "openssl-3.5.10/libcrypto.num",
+   "sha256": "abc2696ad1eac9a4ce0474e1d1f3ded9b2928b72dbd9c31d2b70e2d756bf4fda",
+   "bytes": 426644
+  },
+  {
+   "series": "3.6",
+   "tag": "openssl-3.6.5",
+   "commit": "c8bd5a57108599ac650bbae77fcabe3109dab2e8",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/c8bd5a57108599ac650bbae77fcabe3109dab2e8/util/libcrypto.num",
+   "path": "openssl-3.6.5/libcrypto.num",
+   "sha256": "7c1a4f7be3388ca5f104a2a5e550145335c1da5db49c65965a8dc20a77ee8829",
+   "bytes": 428643
+  },
+  {
+   "series": "4.0",
+   "tag": "openssl-4.0.4",
+   "commit": "17b1bb350226597ba99c8670164dc63576f0d715",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/17b1bb350226597ba99c8670164dc63576f0d715/util/libcrypto.num",
+   "path": "openssl-4.0.4/libcrypto.num",
+   "sha256": "c7bba33cb1a4fd323fa8530575d1068cd9cec51cd49181d4256bdd098db5aec2",
+   "bytes": 407969
+  },
+  {
+   "series": "4.1",
+   "tag": "openssl-4.1.1",
+   "commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39/util/libcrypto.num",
+   "path": "openssl-4.1.1/libcrypto.num",
+   "sha256": "8bb096e25729e8556c89803dcedf0a75e4177446a96f94e1dfa486325f2ded39",
+   "bytes": 409517
+  }
+ ]
+}

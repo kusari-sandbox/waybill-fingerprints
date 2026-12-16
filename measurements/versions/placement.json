@@ -1,0 +1,516 @@
+{
+ "files": [
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1794,
+   "package": "boringssl android-libboringssl 14.0.0+r11-4build1",
+   "placed": null,
+   "role": "build",
+   "sha256": "f284f3ef69995f6f9533559ff3915fc9bf2cd94ac96102e2f607975f0f921266",
+   "true_series": null,
+   "version": "14.0.0+r11",
+   "where": "boringssl:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1774,
+   "package": "boringssl-debian-11 android-libboringssl 10.0.0+r36-1",
+   "placed": null,
+   "role": "build",
+   "sha256": "5ff8e9fcf7eae349e4024484979ac40beebc91153c2b23930455ef7a3f9e31f8",
+   "true_series": null,
+   "version": "10.0.0+r36",
+   "where": "boringssl-debian-11:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1829,
+   "package": "boringssl-debian-12 android-libboringssl 13.0.0+r24-2",
+   "placed": null,
+   "role": "build",
+   "sha256": "771720dcadbfe222b6b9d9568bc0c1af44ea72dd35a7df038f3727257b2ff349",
+   "true_series": null,
+   "version": "13.0.0+r24",
+   "where": "boringssl-debian-12:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1794,
+   "package": "boringssl-debian-13 android-libboringssl 14.0.0+r45-2",
+   "placed": null,
+   "role": "build",
+   "sha256": "cbdaebfc7782614a9040f5d35d94438c6df828453f3e149d0b951553f3a0313b",
+   "true_series": null,
+   "version": "14.0.0+r45",
+   "where": "boringssl-debian-13:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1794,
+   "package": "boringssl-debian-sid android-libboringssl 14.0.0+r45-3+b2",
+   "placed": null,
+   "role": "build",
+   "sha256": "ab9aa3070df4d4f2839fb90589dff47734b94324010c1315df4ea99be0c79f4c",
+   "true_series": null,
+   "version": "14.0.0+r45",
+   "where": "boringssl-debian-sid:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1774,
+   "package": "boringssl-ubuntu-22.04 android-libboringssl 10.0.0+r36-1",
+   "placed": null,
+   "role": "build",
+   "sha256": "5c55f1b940f7ca237e626677a6c5b2b6c70ef050c0008e8fbb7e6de6f06f5b32",
+   "true_series": null,
+   "version": "10.0.0+r36",
+   "where": "boringssl-ubuntu-22.04:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1794,
+   "package": "boringssl-ubuntu-25.10 android-libboringssl 14.0.0+r45-2",
+   "placed": null,
+   "role": "build",
+   "sha256": "b36f1940fbf73d87da6005a09e6fd40243487c1685c077747ed04af4e2adb6a3",
+   "true_series": null,
+   "version": "14.0.0+r45",
+   "where": "boringssl-ubuntu-25.10:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1794,
+   "package": "boringssl-ubuntu-26.04 android-libboringssl 14.0.0+r45-3",
+   "placed": null,
+   "role": "build",
+   "sha256": "74a17c8cc1d425da0a6317e2817d1a9617f033aeb717d250bb0619bd42ee52f5",
+   "true_series": null,
+   "version": "14.0.0+r45",
+   "where": "boringssl-ubuntu-26.04:usr/lib/x86_64-linux-gnu/android/libcrypto.so.0"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1734,
+   "package": "static-boringssl-0.20240913.0 boringssl 0.20240913.0",
+   "placed": null,
+   "role": "build",
+   "sha256": "5a0e4cafa1bc072d228731a8b0fcaa83c6ed04af0ebb2aded5999ba085b0a95d",
+   "true_series": null,
+   "version": "0.20240913.0",
+   "where": "static-boringssl-0.20240913.0:shared/libcrypto.so"
+  },
+  {
+   "consistent": [],
+   "entry": "boringssl",
+   "format": "elf",
+   "known_symbols": 1701,
+   "package": "static-boringssl-0.20261208.0 boringssl 0.20261208.0",
+   "placed": null,
+   "role": "build",
+   "sha256": "41379ea2809a777e41959e2c187fbd9937c837d47c7ce3f6500efd9a19995ae8",
+   "true_series": null,
+   "version": "0.20261208.0",
+   "where": "static-boringssl-0.20261208.0:shared/libcrypto.so"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "elf",
+   "known_symbols": 3356,
+   "package": "alpine-3.12 libressl3.1-libcrypto 3.1.2-r0",
+   "placed": null,
+   "role": "build",
+   "sha256": "ed447f6ff08bb22c234dd075720b872170fae99f515a1b147dd72b108ce02eb7",
+   "true_series": null,
+   "version": "3.1.2",
+   "where": "alpine-3.12:lib/libcrypto.so.46.0.1"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "elf",
+   "known_symbols": 3583,
+   "package": "alpine-3.16 libressl3.5-libcrypto 3.5.3-r0",
+   "placed": null,
+   "role": "build",
+   "sha256": "5be7305740c6e5f7f234d5832340143f6fa9d12d151d917df53ef15f811c244c",
+   "true_series": null,
+   "version": "3.5.3",
+   "where": "alpine-3.16:usr/lib/libcrypto.so.49.0.0"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "elf",
+   "known_symbols": 3658,
+   "package": "alpine-3.18 libressl3.7-libcrypto 3.7.3-r0",
+   "placed": null,
+   "role": "build",
+   "sha256": "b8bc06cf533dba9dd4b5e20d6c0df63e80b13ef0e92f890dcec276209bd3c543",
+   "true_series": null,
+   "version": "3.7.3",
+   "where": "alpine-3.18:usr/lib/libcrypto.so.50.0.2"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "elf",
+   "known_symbols": 3375,
+   "package": "alpine-3.20 libressl3.8-libcrypto 3.8.4-r0",
+   "placed": null,
+   "role": "build",
+   "sha256": "beb05d43fb47ef1a94c2248e4fb5bf6cb4ce13451f5e8b26228509d3e9d4639b",
+   "true_series": null,
+   "version": "3.8.4",
+   "where": "alpine-3.20:usr/lib/libcrypto.so.52.0.0"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "elf",
+   "known_symbols": 3073,
+   "package": "alpine-3.22 libressl4.1-libcrypto 4.1.2-r0",
+   "placed": null,
+   "role": "build",
+   "sha256": "8f00f18ba6ea6c97b459e169af87cd5862da364add712c78b14c592b3d8a5210",
+   "true_series": null,
+   "version": "4.1.2",
+   "where": "alpine-3.22:usr/lib/libcrypto.so.56.0.0"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "macho",
+   "known_symbols": 3072,
+   "package": "brew-cellar libressl 4.4.1",
+   "placed": null,
+   "role": "build",
+   "sha256": "d8f92608ef7fb1f7b6cc5b93a5268a91547667893bbe2b5fb0604ec05ea9a5d8",
+   "true_series": null,
+   "version": "4.4.1",
+   "where": "brew-cellar:libressl/4.4.1/lib/libcrypto.57.dylib"
+  },
+  {
+   "consistent": [],
+   "entry": "libressl",
+   "format": "pe",
+   "known_symbols": 3374,
+   "package": "system32-dlls libcrypto.dll",
+   "placed": null,
+   "role": "build",
+   "sha256": "f0ec94e4464dd4b1d376e47d5a1b2a09ff2545980be729bad37b66cc2c71bb68",
+   "true_series": null,
+   "version": "3.8.2",
+   "where": "system32-dlls:libcrypto.dll"
+  },
+  {
+   "consistent": [
+    "1.1"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 4330,
+   "package": "alpine-3.12 libcrypto1.1 1.1.1n-r0",
+   "placed": true,
+   "role": "build",
+   "sha256": "548910ccc2035bb2a367b77b6b8492fcf5058025239b4ebedc9f5aa1e04ae2a9",
+   "true_series": "1.1",
+   "version": "1.1.1n",
+   "where": "alpine-3.12:lib/libcrypto.so.1.1"
+  },
+  {
+   "consistent": [
+    "1.1"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 4330,
+   "package": "alpine-3.16 libcrypto1.1 1.1.1w-r1",
+   "placed": true,
+   "role": "build",
+   "sha256": "3220e3faef57ffc4052938c9a4c5dac23f5c9190af598ac2524c5d1e07339955",
+   "true_series": "1.1",
+   "version": "1.1.1w",
+   "where": "alpine-3.16:lib/libcrypto.so.1.1"
+  },
+  {
+   "consistent": [
+    "1.1"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 4384,
+   "package": "bullseye libssl1.1 1.1.1w-0+deb11u8",
+   "placed": true,
+   "role": "build",
+   "sha256": "783f803ec035e11f81571957a27ae882a51d96c7c2f8ea47929ae89bada69d0e",
+   "true_series": "1.1",
+   "version": "1.1.1w",
+   "where": "bullseye:usr/lib/x86_64-linux-gnu/libcrypto.so.1.1"
+  },
+  {
+   "consistent": [
+    "3.0"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 5363,
+   "package": "usr-lib libssl3t64 3.0.13-0ubuntu3.16",
+   "placed": true,
+   "role": "build",
+   "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+   "true_series": "3.0",
+   "version": "3.0.13",
+   "where": "usr-lib:x86_64-linux-gnu/libcrypto.so.3"
+  },
+  {
+   "consistent": [
+    "3.1"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 5320,
+   "package": "alpine-3.18 libcrypto3 3.1.8-r0",
+   "placed": true,
+   "role": "build",
+   "sha256": "50fe57cccdb47ea6878e7af7940980b50af986a5edf0e5f8f410736fb7de5e4a",
+   "true_series": "3.1",
+   "version": "3.1.8",
+   "where": "alpine-3.18:lib/libcrypto.so.3"
+  },
+  {
+   "consistent": [
+    "3.3"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 5426,
+   "package": "alpine-3.20 libcrypto3 3.3.7-r0",
+   "placed": true,
+   "role": "build",
+   "sha256": "7ad7668e7b5693cf1399e46f2430542c5ee92dbbc9aa9f616a08d11d4fa6d238",
+   "true_series": "3.3",
+   "version": "3.3.7",
+   "where": "alpine-3.20:lib/libcrypto.so.3"
+  },
+  {
+   "consistent": [
+    "3.3"
+   ],
+   "entry": "openssl",
+   "format": "pe",
+   "known_symbols": 5507,
+   "package": "strawberry c/bin/libcrypto-3-x64__.dll",
+   "placed": true,
+   "role": "build",
+   "sha256": "6db47647b776d7c26de5a0c704c99b2b34cc0c2e0bf41e0dccbd286e3d5fd1a8",
+   "true_series": "3.3",
+   "version": "3.3.0",
+   "where": "strawberry:c/bin/libcrypto-3-x64__.dll"
+  },
+  {
+   "consistent": [
+    "3.5"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 5802,
+   "package": "alpine-3.22 libcrypto3 3.5.9-r0",
+   "placed": true,
+   "role": "build",
+   "sha256": "ed70ca12df331dacdef730bea0e40ba3eae4246957c59f259097535c82002c7e",
+   "true_series": "3.5",
+   "version": "3.5.9",
+   "where": "alpine-3.22:usr/lib/libcrypto.so.3"
+  },
+  {
+   "consistent": [
+    "3.5"
+   ],
+   "entry": "openssl",
+   "format": "macho",
+   "known_symbols": 5876,
+   "package": "brew-cellar openssl@3 3.5.10",
+   "placed": true,
+   "role": "build",
+   "sha256": "d9f45e51c27d7c5a19f307d1709f8b97bc858de51b85fcf3a56f916bbc3eafc8",
+   "true_series": "3.5",
+   "version": "3.5.10",
+   "where": "brew-cellar:openssl@3/3.5.10/lib/libcrypto.3.dylib"
+  },
+  {
+   "consistent": [
+    "3.5"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 5859,
+   "package": "postgres16 libssl3t64 3.5.6-1~deb13u2",
+   "placed": true,
+   "role": "build",
+   "sha256": "cb0b7ad91caee5f3b1448198b1a60b4d202baf916e779e9dbab7f232155991eb",
+   "true_series": "3.5",
+   "version": "3.5.6",
+   "where": "postgres16:usr/lib/x86_64-linux-gnu/libcrypto.so.3"
+  },
+  {
+   "consistent": [
+    "3.5"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 5802,
+   "package": "static libcrypto3 3.5.10-r0",
+   "placed": true,
+   "role": "build",
+   "sha256": "3bdcb7f589145be49a5fadfa042ba8302d31e8c2db52c2600e89fc1c17d87cbb",
+   "true_series": "3.5",
+   "version": "3.5.10",
+   "where": "static:shared/libcrypto.so.3"
+  },
+  {
+   "consistent": [
+    "3.6"
+   ],
+   "entry": "openssl",
+   "format": "pe",
+   "known_symbols": 5895,
+   "package": "openssl bin/libcrypto-3-x64.dll",
+   "placed": true,
+   "role": "build",
+   "sha256": "510787885addf2ae963e2a0ce37d278592074ec2fca8cdef914e531852c54eae",
+   "true_series": "3.6",
+   "version": "3.6.5",
+   "where": "openssl:bin/libcrypto-3-x64.dll"
+  },
+  {
+   "consistent": [
+    "4.1"
+   ],
+   "entry": "openssl",
+   "format": "macho",
+   "known_symbols": 5694,
+   "package": "brew-cellar openssl@4 4.1.1",
+   "placed": true,
+   "role": "build",
+   "sha256": "1d93e984498b4777963858a6e44af170806baa841beeee0bb596fad66cad5c25",
+   "true_series": "4.1",
+   "version": "4.1.1",
+   "where": "brew-cellar:openssl@4/4.1.1/lib/libcrypto.4.dylib"
+  },
+  {
+   "consistent": [
+    "4.1"
+   ],
+   "entry": "openssl",
+   "format": "pe",
+   "known_symbols": 5701,
+   "package": "git ucrt64/bin/libcrypto-4-x64.dll",
+   "placed": true,
+   "role": "build",
+   "sha256": "ff5bd426835acf70a03e6fd8bb51b60441806bf228de608caf4355b57f0c2340",
+   "true_series": "4.1",
+   "version": "4.1.0",
+   "where": "git:ucrt64/bin/libcrypto-4-x64.dll"
+  },
+  {
+   "consistent": [
+    "4.1"
+   ],
+   "entry": "openssl",
+   "format": "pe",
+   "known_symbols": 5691,
+   "package": "git usr/bin/msys-crypto-4.dll",
+   "placed": true,
+   "role": "build",
+   "sha256": "f46e7ccd849771ca8f23abcf1c7b76bc6a68d9dfd1cbfa9535229a63d1b5ec47",
+   "true_series": "4.1",
+   "version": "4.1.0",
+   "where": "git:usr/bin/msys-crypto-4.dll"
+  },
+  {
+   "consistent": [
+    "3.5"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 4808,
+   "package": "static openssl 3.5.10-r0",
+   "placed": true,
+   "role": "sample",
+   "sha256": "486c13661ca5a001147ac3e0f01b6ed67b570892264f53b5a175b45a9a0e9291",
+   "true_series": "3.5",
+   "version": "3.5.10",
+   "where": "static:waybill-fixture-static-tls"
+  },
+  {
+   "consistent": [
+    "3.5"
+   ],
+   "entry": "openssl",
+   "format": "elf",
+   "known_symbols": 4523,
+   "package": "static openssl 3.5.10-r0",
+   "placed": true,
+   "role": "sample",
+   "sha256": "fe0957d2ab4085a307dd5f2a0c1de71959b1e2b3e15bdb0b71f6c2434a0bff1a",
+   "true_series": "3.5",
+   "version": "3.5.10",
+   "where": "static:waybill-fixture-static-sha256"
+  }
+ ],
+ "summary": {
+  "build_versions": [
+   "1.1.1n",
+   "1.1.1w",
+   "3.0.13",
+   "3.1.8",
+   "3.3.0",
+   "3.3.7",
+   "3.5.10",
+   "3.5.6",
+   "3.5.9",
+   "3.6.5",
+   "4.1.0",
+   "4.1.1"
+  ],
+  "builds": 15,
+  "builds_placed": 15,
+  "other_forks": 17,
+  "other_forks_with_a_series": 0,
+  "samples": 2,
+  "samples_placed": 2,
+  "series_tested": [
+   "1.1",
+   "3.0",
+   "3.1",
+   "3.3",
+   "3.5",
+   "3.6",
+   "4.1"
+  ],
+  "series_untested": [
+   "3.2",
+   "3.4",
+   "4.0"
+  ]
+ }
+}
