@@ -1,0 +1,25 @@
+{
+ "note": "Names deliberately without a cpe/ entry. Each is in NVD's CPE dictionary, and each would assert software that is not present. scripts/check_cpe.py refuses an entry for any of them. The title queries are in the evidence files named. The reasons are waybill's, carried over from generate/cpe.rs at kusari-oss/waybill f7772d3b; what a reason says beyond the title query (kitware:cmake returning 0, the Hackage version) was measured there, in specs/1375-generic-cpe-table/ and specs/nix-curated-cpe-gaps/.",
+ "rejected": {
+  "cmake": {
+   "reason": "One vendor, cmake_project, whose title is a Node.js package. kitware:cmake returns 0.",
+   "evidence": "measurements/cpe/1375-generic-cpe-table/nvd-titles.txt"
+  },
+  "cmark-gfm": {
+   "reason": "In the measured Nix closures this is the Hackage binding, at 0.2.6. NVD's github:cmark-gfm is GitHub's C library, versioned 0.29.0.gfm.N; an entry cannot tell the two apart by name.",
+   "evidence": "measurements/cpe/nix-curated-cpe-gaps/nvd-titles.txt"
+  },
+  "libxcrypt": {
+   "reason": "One entry, under elektrobit, an automotive vendor. It may be upstream coverage filed under a downstream vendor, or a vendored copy; a wrong vendor matches nothing, so it is rejected in the conservative direction.",
+   "evidence": "measurements/cpe/1375-generic-cpe-table/nvd-titles.txt"
+  },
+  "ninja": {
+   "reason": "126 entries across three vendors, all other products (a Java web framework, an ITRS product, a WordPress plugin). The build tool is not in NVD.",
+   "evidence": "measurements/cpe/1375-generic-cpe-table/nvd-titles.txt"
+  },
+  "warp": {
+   "reason": "In the measured Nix closures this is Haskell's WAI web server. NVD's only warp is cloudflare:warp, Cloudflare WARP for Windows.",
+   "evidence": "measurements/cpe/nix-curated-cpe-gaps/nvd-titles.txt"
+  }
+ }
+}
