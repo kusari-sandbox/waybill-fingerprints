@@ -1,0 +1,4 @@
+.init
+OPENSSL_1.0.0
+bind_engine
+v_check

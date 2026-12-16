@@ -35,6 +35,20 @@
    },
    "builds": [
     {
+     "version": "2.27.1",
+     "package": "xenial libblkid1 2.27.1-6ubuntu3.10",
+     "sha256": "309f86e189ed267eaac642b0ff6b7854883b1b0fe984f76eba319ef12560d0f9",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
+     "version": "2.29.2",
+     "package": "stretch libblkid1 2.29.2-1+deb9u1",
+     "sha256": "95780e2f163855c81b56c94c3e40266d7d1b9cfaa472b0d7d252e90d9b6c3a23",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
      "version": "2.36.1",
      "package": "bullseye libblkid1 2.36.1-8+deb11u2",
      "sha256": "c97507f0e64225444c7b68d525e8f5f3c4066aba13bf5a3bb174890caf1c77b7",

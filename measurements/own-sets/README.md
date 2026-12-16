@@ -12,7 +12,7 @@ extended for this issue (its `census/fingerprint_records.py` and
 
 | Job | Run | Fixture commit | Reader | Binaries read |
 |---|---|---|---|---|
-| linux | 49699634976 | `411aea6` | `readelf`, GNU Binutils for Ubuntu 2.42 | 7,949 |
+| linux | 49712171001 | `8f44b45` | `readelf`, GNU Binutils for Ubuntu 2.42 | 9,484 |
 | macos | 49695678560 | `fa3fd43` | Apple `nm` | 1,355 |
 | windows | 49695678560 | `fa3fd43` | `llvm-readobj` | 4,800 |
 
@@ -21,11 +21,12 @@ extended for this issue (its `census/fingerprint_records.py` and
   `inputs/windows.txt`.
 - **Between the two commits** the workflow stopped installing Alpine's
   `openssl` tools package, which had upgraded `alpine-3.22`'s `libcrypto3`
-  from 3.5.9 to 3.5.10, and the static controls' owner listing went back to
-  naming the library. The probe is the same file at both.
+  from 3.5.9 to 3.5.10; the static controls' owner listing went back to
+  naming the library; and Ubuntu 16.04 and Debian stretch were added for
+  OpenSSL 1.0.2g, 1.0.2u and 1.1.0l. The probe is the same file at both.
 - **`observations/`** is written from those runs' documents by `extract.py`:
-  198 symbol lists, 7,047,465 bytes, and `index.json`, which says for each
-  file where the census saw it and what says which library it is. 12 more
+  245 symbol lists, 7,324,535 bytes, and `index.json`, which says for each
+  file where the census saw it and what says which library it is. 13 more
   files are indexed with no list because they define no symbols.
 - **`records.json`** is waybill's 29 records as its spec 1963 extracted
   them (SHA-256 `0b67d669…feb5`, the fixture repository's
@@ -38,6 +39,7 @@ extended for this issue (its `census/fingerprint_records.py` and
 | Check | Probe | Result |
 |---|---|---|
 | The extended census still says what the last one did | `known_answers.py`, output in `known_answers.md` | Of the 196 files run 49681501036 listed, 188 are identical in every fact. The other 8 are the static controls and differ only in `owner`: the earlier workflow recorded a package description where the version belongs. |
+| Adding the old OpenSSL roots changed nothing else | `known_answers.py`, output in `known_answers_49712171001.md` | All 334 files the earlier runs listed are identical in run 49712171001; the two new roots add 51. |
 | The derivation gives spec 1963's sets | `h1_known_answer.py` | From the `libcrypto` builds spec 1963 learned from, `derive_symbols.py` derives the same 560 (OpenSSL), 76 (LibreSSL) and 542 (BoringSSL) symbols, name for name. Runs in CI. |
 | The probe still agrees with waybill | waybill's own `specs/1963-fingerprint-record-model/measurements/census.py` at `03e7381`, run on these artifacts | For the 17 roots of the earlier run, the same matches as before: 41 built-in and 33 bundled matches in both the probe and waybill, none unexplained. Not re-runnable from this repository; the probe is waybill's. |
 | The comparison notices a change | `known_answers.py` on a copy with one symbol and one file removed | Reported both, exit 1. |
@@ -63,6 +65,9 @@ extended for this issue (its `census/fingerprint_records.py` and
   A set now loses every symbol that any file of another entry defines, not
   only the other forks' `libcrypto`; and BoringSSL has ten builds where it
   had one.
+- **OpenSSL before 1.1.1 is not learned from** (below).
+- **A fork's engines and providers are not builds,** even those named like
+  libraries (OpenSSL 1.0.2's `libgost.so`, `libgmp.so`).
 - **Windows `libssl` files are not builds.** They carry no version banner,
   so nothing but their directory says what they are. They are tested below.
 - **The built-in `openssl` record is not carried over.** These sets replace
@@ -83,15 +88,35 @@ without it.
 - 14 of the 20 BoringSSL builds have a twin with the same symbol list left
   in. The lowest own share of a build with no twin is the same 0.9031.
 
-**Out of sample** (section 2): the committed sets against 77 files with
+**Out of sample** (section 2): the committed sets against 110 files with
 symbols that no set was learned from.
 
-- 13 reach a set, each its own entry's and no other's.
-- Lowest own share among them: 0.6667.
-- Highest share of another entry's set, over all 77: 0.1488, LibreSSL's
-  tools and its static TLS program against BoringSSL's `libcrypto` set (43
-  of 289).
+- 15 reach a set, each its own entry's and no other's.
+- Lowest own share among them: 0.6093, OpenSSL 1.1.0l's `libssl`.
+- Highest share of another entry's set, over all 110: 0.5, OpenSSL 1.0.2's
+  `libssl` against LibreSSL's 4-symbol `libssl` set, whose `min_share` is
+  1.0. After it, 0.3548: OpenSSL 1.0.2's `libcrypto` against LibreSSL's.
 - The 4 Windows `libssl` files define 151 of OpenSSL's 151.
+
+## OpenSSL before 1.1.1: tested, not learned from
+
+`learn_from.py`, output in `learn_from.md`; CI re-runs it. `extract.py`'s
+`LEARN_FROM` keeps the six OpenSSL library files older than 1.1.1 (1.0.2g,
+1.0.2u and 1.1.0l, `libcrypto` and `libssl`) as samples.
+
+- **Learned from, they would leave little.** OpenSSL's sets would fall from
+  534 and 151 symbols to 46 and 38, LibreSSL's from 62 and 4 to 40 and 2.
+  LibreSSL and BoringSSL forked from the 1.0 line, so little that 1.0.2
+  defines is OpenSSL's alone, and 1.1.0 lacks what 1.1.1 added. A static
+  OpenSSL program doing one SHA-256 would define 24 of the 46, a share of
+  0.5217 where it now has 0.6667.
+- **As samples** (`margins.md` section 2):
+  - 1.1.0l reaches OpenSSL's sets: 333 of 534 and 92 of 151.
+  - 1.0.2 reaches no set: 46 of 534 and 38 of 151 of OpenSSL's, 22 of 62 of
+    LibreSSL's `libcrypto`. A 1.0.2 build is left to its version banner.
+- **Two sets a file** would hold: 249 and 333 symbols for `libcrypto`, 42
+  and 92 for `libssl`, each build defining all of its own. That changes the
+  format (one set per library file), so it is not done here.
 
 ## Where static linking breaks `min_share`
 
@@ -125,9 +150,10 @@ connection), each also stripped (`margins.md` section 2):
 - **1.0 for LibreSSL's `libssl`.** The set has 4 symbols, and every LibreSSL
   file measured defines all 4 (6 builds, 3 other files). At 0.5, two symbols
   alone would make a file a LibreSSL candidate.
-  - Prediction, not measured: two of the four,
-    `SSL_CTX_set_tmp_ecdh_callback` and `SSL_set_tmp_ecdh_callback`, were
-    also in OpenSSL before 1.1.0. No such build is in the census.
+  - Measured since: OpenSSL 1.0.2's `libssl` defines two of the four,
+    `SSL_CTX_set_tmp_ecdh_callback` and `SSL_set_tmp_ecdh_callback`
+    (`margins.md` section 2, both 1.0.2 builds). At 0.5 it would have been a
+    LibreSSL candidate.
 
 ## BoringSSL: which sources keep their symbols
 
@@ -151,14 +177,38 @@ build.
 `margins.md` section 3. Waybill's 7 built-in and 15 bundled records, less
 the built-in `openssl` record, carried over unchanged as curated sets.
 
-- **20 are own sets by the definition** on the builds observed: every build
+- **19 are own sets by the definition** on the builds observed: every build
   of the library defines every symbol, and no build of another entry
   defines any.
+- **`zstd` is not, by one symbol:** Ubuntu 16.04's libzstd 1.3.1 lacks
+  `ZSTD_compressStream2` and defines the other 11, above its required 6.
 - **`libva` has no observed build.** Its only census file is TheRock's.
-- **Builds observed per record:** 1 to 9. Windows files are not among them,
+- **Builds observed per record:** 1 to 11. Windows files are not among them,
   because nothing but their name says what they are.
 - **`min_share`** is the record's own ratio, rounded down to four places so
   that `required` symbols still reach it (6 of 11 is 0.5454).
+
+## Why the curated sets are not derived
+
+`curated_vs_derived.py`, output in `curated_vs_derived.md`, run on the
+artifacts of runs 49699634976 (linux) and 49695678560 (macos, windows)
+against the sets as first committed (`ada683a`).
+
+For each of the 23 curated library files with builds, a set was derived the
+way the forks' are, and both were applied to the 174 census files with
+symbols that are not a build of any entry.
+
+- **Matched by both:** 67. **By the curated record only:** 6. **By the
+  derived set only:** 0.
+- **The six are partial static links.** CMake's four programs define 6 of
+  the 12 curated liblzma symbols and 38 of the derived 98; GRUB's two
+  `zstd.mod` modules define 8 of 12 curated zstd symbols and 66 of 171.
+- **Derived sets are 33 to 1,304 symbols,** and every curated symbol is in
+  its derived set.
+
+So for a library with no fork, the hand-picked core finds what a derived
+set does and more, and the curated sets stay. Deriving pays where forks
+share the core.
 
 ## Not done here
 

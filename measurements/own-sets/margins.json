@@ -59,7 +59,7 @@
    "symbols": 10
   },
   {
-   "builds": 3,
+   "builds": 5,
    "defined_by_another_entry": {},
    "defined_by_every_build": 12,
    "entry": "libblkid",
@@ -73,7 +73,7 @@
    "symbols": 12
   },
   {
-   "builds": 2,
+   "builds": 4,
    "defined_by_another_entry": {},
    "defined_by_every_build": 10,
    "entry": "libcap",
@@ -115,7 +115,7 @@
    "symbols": 12
   },
   {
-   "builds": 1,
+   "builds": 2,
    "defined_by_another_entry": {},
    "defined_by_every_build": 12,
    "entry": "libelf",
@@ -129,7 +129,7 @@
    "symbols": 12
   },
   {
-   "builds": 4,
+   "builds": 6,
    "defined_by_another_entry": {},
    "defined_by_every_build": 12,
    "entry": "liblzma",
@@ -143,7 +143,7 @@
    "symbols": 12
   },
   {
-   "builds": 3,
+   "builds": 5,
    "defined_by_another_entry": {},
    "defined_by_every_build": 12,
    "entry": "libmount",
@@ -228,7 +228,7 @@
    "symbols": 12
   },
   {
-   "builds": 1,
+   "builds": 3,
    "defined_by_another_entry": {},
    "defined_by_every_build": 10,
    "entry": "pcre",
@@ -270,7 +270,7 @@
    "symbols": 10
   },
   {
-   "builds": 9,
+   "builds": 11,
    "defined_by_another_entry": {},
    "defined_by_every_build": 10,
    "entry": "zlib",
@@ -284,16 +284,18 @@
    "symbols": 10
   },
   {
-   "builds": 4,
+   "builds": 5,
    "defined_by_another_entry": {},
-   "defined_by_every_build": 12,
+   "defined_by_every_build": 11,
    "entry": "zstd",
    "files": [
     "libzstd"
    ],
    "min_share": 0.5,
-   "missing_somewhere": [],
-   "own_set": true,
+   "missing_somewhere": [
+    "ZSTD_compressStream2"
+   ],
+   "own_set": false,
    "record": "bundled zstd",
    "symbols": 12
   }
@@ -2980,6 +2982,413 @@
   {
    "entry": "openssl",
    "format": "elf",
+   "highest_other_set": "libressl libcrypto",
+   "highest_other_share": 0.3548,
+   "identity": "package",
+   "own_share": 0.0861,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "eaeb3723a1478168dacdac47f251b783c688a5d80b0e2303d302c0c33dc353a8",
+   "shares": {
+    "boringssl libcrypto": "3/289",
+    "libressl libcrypto": "22/62",
+    "openssl libcrypto": "46/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3726,
+   "tables": {
+    "dynsym": 3726,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/libcrypto.so.1.0.2"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": "libressl libssl",
+   "highest_other_share": 0.5,
+   "identity": "package",
+   "own_share": 0.2517,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "c0504cd1bde374e2411d61a450a88645acb67ba580d82ba701d5b97b892edb7d",
+   "shares": {
+    "boringssl libssl": "1/180",
+    "libressl libssl": "2/4",
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "38/151"
+   },
+   "symbols": 320,
+   "tables": {
+    "dynsym": 320,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/libssl.so.1.0.2"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "0a1202dfaf04c355ec9f83fca405452a7f3f6aae7de11f364352e194d4640ea0",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/lib4758cca.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "222ee25b1f26135b4f4bba4d2ecb6245179c917d2242dd5413c1056f00dba3bd",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libaep.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "2c53115b22f9dc743711289ccf2aeda934f5d4c646824fbc66bd7825d041082f",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libatalla.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "72ab54290c3c3c83b67a6dd4a47e5b917814d8bec5b1186a2391c449acb56b3b",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libcapi.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "4e58da57c125db9499fb33cb9ea287284e925cc86d4075233b957682b3aac939",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libchil.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "45b82cab2adba8b514f35bb9bbfc300319d7c6b4faf0a17921bd9f379f3b1a53",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libcswift.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "588354ec8b770bf2fe77a02c85190edcf07696cae2708efae7d26bc59c52b905",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libgmp.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "a26c1f1a62fbb6d559e5682e7c687b2af88ec587ffd64ddf23f23bccca82598e",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libgost.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "f124b6eadeea4dba19f655ca79cc878daaf0889a4408c13164237122e3f03b74",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libnuron.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "57da8013e549db687a5a937652b2f1d606c847e8dc03ef3a74d350da0ee76e93",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libpadlock.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "4c07100f55c1417dd50147f817f7e501bc78b106870e6c32912c73f018a11d6f",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libsureware.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.0.2 1.0.2u-1~deb9u7",
+   "reached": [],
+   "sha256": "beb4bc8217fc24b74e73f31ac48720156ce7858c6f0cd5b8666586ce279bd8e1",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3,
+   "tables": {
+    "dynsym": 3,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/openssl-1.0.2/engines/libubsec.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.1 1.1.0l-1~deb9u6",
+   "reached": [],
+   "sha256": "8fe87ed9ac58c7faa48fedfdd0d09d8498b276925d56121bcdce07cfee291bb2",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 7,
+   "tables": {
+    "dynsym": 7,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/engines-1.1/capi.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch libssl1.1 1.1.0l-1~deb9u6",
+   "reached": [],
+   "sha256": "b7cec07f3d43935c1c2b13591105bfe60722272f9d4997e9b27699b23dfb31c0",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 23,
+   "tables": {
+    "dynsym": 23,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/engines-1.1/padlock.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.6236,
+   "package": "stretch libssl1.1 1.1.0l-1~deb9u6",
+   "reached": [
+    "openssl"
+   ],
+   "sha256": "f5871c6500e18f1cbdf5a6d20bc99ee40f96c146407dd78e7432e3e585e5ee82",
+   "shares": {
+    "openssl libcrypto": "333/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4075,
+   "tables": {
+    "dynsym": 4075,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/libcrypto.so.1.1"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.6093,
+   "package": "stretch libssl1.1 1.1.0l-1~deb9u6",
+   "reached": [
+    "openssl"
+   ],
+   "sha256": "6db5df621ab48095bdb5ecd9a31736652896bd45fb9c48a27714ac6ec0f01d7d",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "92/151"
+   },
+   "symbols": 404,
+   "tables": {
+    "dynsym": 404,
+    "symtab": 0
+   },
+   "where": "stretch:usr/lib/x86_64-linux-gnu/libssl.so.1.1"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "stretch openssl 1.1.0l-1~deb9u6",
+   "reached": [],
+   "sha256": "6caea5db858b6d8bb760bceaba6d1b116b13a7f2647af72ab5d34af819785fa3",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 6,
+   "tables": {
+    "dynsym": 6,
+    "symtab": 0
+   },
+   "where": "stretch:usr/bin/openssl"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
    "highest_other_set": null,
    "highest_other_share": 0.0,
    "identity": "package",
@@ -3081,6 +3490,325 @@
     "symtab": 0
    },
    "where": "usr-lib:x86_64-linux-gnu/ossl-modules/legacy.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": "libressl libcrypto",
+   "highest_other_share": 0.3548,
+   "identity": "package",
+   "own_share": 0.0861,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "81a2b751e9ecdf3372616bfe54ca071d4c3403fd63c8747d968dd7b2d4f6ccbf",
+   "shares": {
+    "boringssl libcrypto": "3/289",
+    "libressl libcrypto": "22/62",
+    "openssl libcrypto": "46/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 3671,
+   "tables": {
+    "dynsym": 3671,
+    "symtab": 0
+   },
+   "where": "xenial:lib/x86_64-linux-gnu/libcrypto.so.1.0.0"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": "libressl libssl",
+   "highest_other_share": 0.5,
+   "identity": "package",
+   "own_share": 0.2517,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "aa1ab2a1ba9b1d8d8bcb16510826dd2e0b2b4e10b4201b267f7aff757845d33d",
+   "shares": {
+    "boringssl libssl": "1/180",
+    "libressl libssl": "2/4",
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "38/151"
+   },
+   "symbols": 324,
+   "tables": {
+    "dynsym": 324,
+    "symtab": 0
+   },
+   "where": "xenial:lib/x86_64-linux-gnu/libssl.so.1.0.0"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "3b2bea12fbe05f7759e04d3e1ddfe4a480c307fc32f0eb9ee9bb75c281b7668d",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/lib4758cca.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "7ec067bc4917a9ba64560980f92d28de0dc3774a966d031bcbab93e3a5db3ef5",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libaep.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "98044e13e4f910be8d3794b64db59ff5ae3b750fb1b32b315582abb3aad5ef27",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libatalla.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "a01932c85cacb1a0f6bdb6e21a13ee704d62289edd1d95dc151ac1e62eed8c40",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libcapi.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "e106a3e487ff8d0803d32339fc2fe1cbcc5e29378f971a2c3f49ce325a9721d3",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libchil.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "c6912d783766e07ef6a851de71be5c8a230baef2bab0dd7f7936833829c68ea9",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libcswift.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "2d9bdbacbf9e81c3aeda07bd72116aaebfd1c7b43c5dba4118f2931d352b36f7",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libgmp.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "a7cf21fdc01d7e93a224aad48e416b953ee30514ad2e18be561e120732492003",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libgost.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "5d7006f6501de961a512b4974a876ab95f4887733a8e9620bb7d814b66e99e88",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libnuron.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "ce37a510b6dda4e02b1f7e948ef14bacc6957ffeaae93b8b1cfa6df66a1bfffe",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libpadlock.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "8f845482c9434283f1f78d5b3493f3bc7781e170ab615025320b1394a1e6be68",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libsureware.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial libssl1.0.0 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "06f9c38d25eea69bac92f727589ab0013a43c5ffa532e39f13c12c4941368a54",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 4,
+   "tables": {
+    "dynsym": 4,
+    "symtab": 0
+   },
+   "where": "xenial:usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libubsec.so"
+  },
+  {
+   "entry": "openssl",
+   "format": "elf",
+   "highest_other_set": null,
+   "highest_other_share": 0.0,
+   "identity": "package",
+   "own_share": 0.0,
+   "package": "xenial openssl 1.0.2g-1ubuntu4.20",
+   "reached": [],
+   "sha256": "9d2d19cfd554f9f767881ed40d071cf6c9819f3e05b99aef2a049b69857d01d5",
+   "shares": {
+    "openssl libcrypto": "0/534",
+    "openssl libssl": "0/151"
+   },
+   "symbols": 0,
+   "tables": {
+    "dynsym": 0,
+    "symtab": 0
+   },
+   "where": "xenial:usr/bin/openssl"
   }
  ],
  "sets": [

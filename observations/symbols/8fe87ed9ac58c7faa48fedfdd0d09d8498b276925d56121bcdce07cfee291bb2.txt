@@ -1,0 +1,7 @@
+__bss_start
+_edata
+_end
+_fini
+_init
+bind_engine
+v_check

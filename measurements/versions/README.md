@@ -47,9 +47,28 @@ and at least one symbol the series added.
   **Not tested:** 3.2, 3.4 and 4.0, of which the census has no build.
 - **Statically linked OpenSSL programs:** 2 of 2 placed in 3.5, from 4,523
   and 4,808 ledger symbols in `.symtab`.
+- **OpenSSL library files older than 1.1.1** (tested, not learned from):
+  1.1.0l is placed in 1.1. Both 1.0.2 builds are also given 1.1, which is
+  wrong: there is no 1.0 series for them to be consistent with instead.
 - **Other forks' `libcrypto` builds:** the rule gives none of the 17 any
   series. `versions` is consulted only for a file already identified as
   OpenSSL; this shows it does not mislabel one that is not.
+
+## Why there is no 1.0 series
+
+A 1.0 series was tried, from `util/libeay.num` at `OpenSSL_1_0_2u` (commit
+`e818b74b`, SHA-256 `c6acf609…4ec4`); the placement it gave is kept in
+`placement_with_1.0_ledger.md`.
+
+- **It fixed 2 files and broke 5.** Both 1.0.2 builds moved to 1.0. But 3
+  of the 15 builds (Homebrew's two dylibs and MSYS2's DLL) and both static
+  programs became consistent with no series.
+- **Why:** those five expose symbols that are not part of the exported API.
+  Some carry names 1.0 exported and later releases kept internally. Once a
+  ledger knows such a name, the file "defines a symbol its series lacks".
+- **What it costs to leave out:** as measured, nothing identifies a 1.0.2
+  build as OpenSSL by symbols (it defines 46 of the 534), so the rule is not
+  reached for one.
 
 ## Limits
 

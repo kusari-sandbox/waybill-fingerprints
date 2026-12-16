@@ -32,6 +32,20 @@
    },
    "builds": [
     {
+     "version": "5.1.1alpha+20120614",
+     "package": "xenial liblzma5 5.1.1alpha+20120614-2ubuntu2",
+     "sha256": "0f59a1a9e0a369c403fa7fc3a5aa6fc92d3087bd9f9b9eb07da712f549553bbf",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
+     "version": "5.2.2",
+     "package": "stretch liblzma5 5.2.2-1.2+deb9u1",
+     "sha256": "9c0610aa48f2e2485f6df2f81752cfe9e88a4cbd64736eee323a022e96aced65",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
      "version": "5.2.5",
      "package": "bullseye liblzma5 5.2.5-2.1~deb11u2",
      "sha256": "71bbfbe796af7ad52160cfa7083dc71cf84d92e8d2353a9aeabdc8dd8d874649",

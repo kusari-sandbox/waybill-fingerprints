@@ -27,7 +27,8 @@ What a file is never comes from the symbols under test:
   from.
 
 A file is a `build` of an entry's library file when it is a shared library
-named for it; everything else kept is a `sample`: tools, engines, statically
+named for it and its version is one the sets are learned from (`LEARN_FROM`);
+everything else kept is a `sample`: library files of earlier versions, tools, engines, statically
 linked programs, and builds that vendor a library (of those, only the file
 that links the library in). TheRock's files are left out: their packages are
 not in any package database.
@@ -44,7 +45,7 @@ OUT = pathlib.Path("observations")
 
 # Package or keg name -> entry slug. The names are the distributions' own.
 PACKAGE_ENTRY = [
-    (r"^(libssl|libcrypto)(1\.1|3|3t64)?$|^openssl(@[0-9.]+)?$|^openssl-provider-legacy$", "openssl"),
+    (r"^(libssl|libcrypto)(1\.0\.0|1\.0\.2|1\.1|3|3t64)?$|^openssl(@[0-9.]+)?$|^openssl-provider-legacy$", "openssl"),
     (r"^libressl([0-9.]+-lib(crypto|ssl|tls))?$", "libressl"),
     (r"^android-libboringssl$|^boringssl$", "boringssl"),
     (r"^(zlib|zlib1g)$", "zlib"),
@@ -69,7 +70,17 @@ PACKAGE_ENTRY = [
     (r"^libnuma1$", "numactl"),
 ]
 FORKS = ("openssl", "libressl", "boringssl")
+# A fork's library files. Its packages also ship engines and providers, some
+# named like libraries (OpenSSL 1.0.2's `libgost.so`, `libgmp.so`): those are
+# samples, not builds.
+FORK_FILES = {"openssl": {"libcrypto", "libssl"}, "libressl": {"libcrypto", "libssl", "libtls"},
+              "boringssl": {"libcrypto", "libssl"}}
 # What a vendoring build is known to carry, from the vendor's own sources.
+# The earliest version an entry's sets are learned from. Earlier builds are
+# tested, not learned from: OpenSSL before 1.1.1 lacks most of what later
+# releases alone define, and learning from it leaves 46 of 534 `libcrypto`
+# symbols (measurements/own-sets/README.md).
+LEARN_FROM = {"openssl": (1, 1, 1)}
 VENDORS = {"grpcio": "boringssl", "electron": "boringssl"}
 # The one file of each vendoring build that links the library in.
 VENDOR_FILE = re.compile(r"^(cygrpc\..*|electron|electron\.exe|Electron Framework)$")
@@ -94,6 +105,10 @@ def upstream(version, how):
         return re.sub(r"_\d+$", "", v)
     v = re.sub(r"-r\d+$", "", v)
     return v.rsplit("-", 1)[0] if "-" in v else v
+
+
+def version_key(version):
+    return tuple(int(m) for m in re.findall(r"\d+", version)[:3])
 
 
 def lib_file(path):
@@ -158,11 +173,13 @@ def main():
             symbols = sorted(set(f.get("defined") or []) | set(f.get("tab_only") or []))
             lf = lib_file(f["path"])
             shared = bool(f.get("soname")) or f["format"] == "pe"
-            build = bool(symbols) and shared and lf is not None and identity in ("package", "keg", "banner", "tag")
+            build = (bool(symbols) and shared and lf is not None and identity in ("package", "keg", "banner", "tag")
+                     and lf in FORK_FILES.get(entry, {lf})
+                     and version_key(version) >= LEARN_FROM.get(entry, ()))
             rec = {
                 "sha256": f["sha256"], "format": f["format"], "entry": entry,
                 "role": "build" if build else "sample",
-                "file": lf if build else None,
+                "file": lf if build or (shared and lf in FORK_FILES.get(entry, ())) else None,
                 "version": version, "identity": identity, "package": package,
                 "symbols": len(symbols),
                 "tables": {"dynsym": f["dyn_defined"], "symtab": f["tab_defined"]} if f["format"] == "elf" else None,
