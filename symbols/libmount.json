@@ -35,6 +35,20 @@
    },
    "builds": [
     {
+     "version": "2.27.1",
+     "package": "xenial libmount1 2.27.1-6ubuntu3.10",
+     "sha256": "2f62d869ad849444f37f82a456fb110a826d69cac1696d6efb7a760262f5a9ed",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
+     "version": "2.29.2",
+     "package": "stretch libmount1 2.29.2-1+deb9u1",
+     "sha256": "52742396b967444df7b701ed146637800950fa7e3f144d77e850d6a0052286c1",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
      "version": "2.36.1",
      "package": "bullseye libmount1 2.36.1-8+deb11u2",
      "sha256": "4a1b0f1e40dc10690a964fe15bf19a6606eb45af8454e4ecc130a0a2eb6362cc",

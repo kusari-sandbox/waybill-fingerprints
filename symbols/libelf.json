@@ -35,6 +35,13 @@
    },
    "builds": [
     {
+     "version": "0.168",
+     "package": "stretch libelf1 0.168-1+deb9u1",
+     "sha256": "7048d6d1a02ef6462e0e781721ab6e7612503a29682f6e259aecc3e27967c0b2",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
      "version": "0.190",
      "package": "usr-lib libelf1t64 0.190-1.1ubuntu0.2",
      "sha256": "0c8efd477d82b230c5be54dba6f881dfa8396ae629c6f56e599b3db34909ba25",

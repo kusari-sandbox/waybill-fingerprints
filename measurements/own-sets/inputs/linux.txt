@@ -6,6 +6,8 @@ alpine-3.16 docker.io/library/alpine@sha256:452e7292acee0ee16c332324d7de05fa2c99
 alpine-3.18 docker.io/library/alpine@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604979713c2d4f libressl3.7-libcrypto	3.7.3-r0 libssl3	3.1.8-r0 zlib	1.2.13-r1 
 alpine-3.20 docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc libressl3.8-libcrypto	3.8.4-r0 libssl3	3.3.7-r0 zlib	1.3.2-r0 
 alpine-3.22 docker.io/library/alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f libressl4.1-libcrypto	4.1.2-r0 libssl3	3.5.9-r0 zlib	1.3.2-r1 
+xenial docker.io/library/ubuntu@sha256:1f1a2d56de1d604801a9671f301190704c25d604a416f59e03c04f5c6ffee0d6 libssl1.0.0	1.0.2g-1ubuntu4.20 openssl	1.0.2g-1ubuntu4.20 
+stretch docker.io/library/debian@sha256:c5c5200ff1e9c73ffbf188b4a67eb1c91531b644856b4aefe86a58d2f0cb05be libssl1.0.2	1.0.2u-1~deb9u7 libssl1.1	1.1.0l-1~deb9u6 openssl	1.1.0l-1~deb9u6 
 5a86010e17484a0e7814d4976d21605fc8d75a4fa76dd8d02afa5aae61442099  /mnt/work/debs/android-libboringssl_14.0.0+r11-4build1_amd64.deb
 boringssl-debian-11 docker.io/library/debian@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9 10.0.0+r36-1 1d61bb0ccf7a2b1dc7eea79a2d802e9cb420633df00b0281241d28f53588f24e
 boringssl-debian-12 docker.io/library/debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 13.0.0+r24-2 638b90834022a5dfe46c13778481d1d22b9b54eabee26a7bddf83253c14c009b

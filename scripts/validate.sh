@@ -80,7 +80,8 @@ echo "=== Own symbol sets: derivation, disjointness, margins ==="
 python3 -I -B scripts/derive_symbols.py
 python3 -I -B measurements/own-sets/h1_known_answer.py
 python3 -I -B measurements/own-sets/margins.py
-git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md
+python3 -I -B measurements/own-sets/learn_from.py >/dev/null
+git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md measurements/own-sets/learn_from.md
 
 echo ""
 echo "=== Release series: derivation and placement ==="

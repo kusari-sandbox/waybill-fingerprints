@@ -33,6 +33,20 @@
    },
    "builds": [
     {
+     "version": "2.24",
+     "package": "xenial libcap2 1:2.24-12",
+     "sha256": "abaa9aaace1d54d716e6b02a0d514423d25fe240e2a17cc2aee8c38b5264a555",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
+     "version": "2.25",
+     "package": "stretch libcap2 1:2.25-1",
+     "sha256": "e736132768d87ea4a54b72d6104271d8db7fa9c38b36c72c0efb7fda70da1448",
+     "format": "elf",
+     "identity": "package"
+    },
+    {
      "version": "2.66",
      "package": "usr-lib libcap2 1:2.66-5ubuntu2.4",
      "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84",

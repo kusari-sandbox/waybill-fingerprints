@@ -107,7 +107,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -B measurements/own-sets/margins.py
-          git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md
+          python3 -I -B measurements/own-sets/learn_from.py >/dev/null
+          git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md measurements/own-sets/learn_from.md
 
       - name: Release series regenerate from the upstream ledgers
         run: python3 -I -B scripts/derive_versions.py
