@@ -1,5 +1,8 @@
 {
  "slug": "libnl",
+ "names": [
+  "libnl-3.0"
+ ],
  "symbols": [
   {
    "file": "libnl",

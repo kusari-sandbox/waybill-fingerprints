@@ -84,12 +84,15 @@ jobs:
           shopt -s nullglob
           files=(symbols/*.json)
           [ "${#files[@]}" -gt 0 ] || { echo "no symbols/*.json"; exit 1; }
+          [ -f symbols/index.json ] || { echo "no symbols/index.json"; exit 1; }
           for f in "${files[@]}"; do
+            schema=schema/symbol-sets.v1.json
+            [[ "$(basename "${f}")" == "index.json" ]] && schema=schema/symbol-index.v1.json
             echo "::group::${f}"
             ajv validate \
               --spec=draft2020 \
               --strict=true \
-              -s schema/symbol-sets.v1.json \
+              -s "${schema}" \
               -d "${f}"
             echo "::endgroup::"
           done

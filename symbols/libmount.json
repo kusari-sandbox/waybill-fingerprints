@@ -1,5 +1,8 @@
 {
  "slug": "libmount",
+ "names": [
+  "mount"
+ ],
  "symbols": [
   {
    "file": "libmount",

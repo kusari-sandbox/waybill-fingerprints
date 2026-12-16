@@ -1,5 +1,8 @@
 {
  "slug": "mpfr",
+ "names": [
+  "mpfr"
+ ],
  "symbols": [
   {
    "file": "libmpfr",

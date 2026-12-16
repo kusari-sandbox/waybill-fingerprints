@@ -1,5 +1,8 @@
 {
  "slug": "libdw",
+ "names": [
+  "libdw"
+ ],
  "symbols": [
   {
    "file": "libdw",
