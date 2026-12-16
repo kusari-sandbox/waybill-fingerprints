@@ -159,7 +159,9 @@ this directory yet; it stays beside `libraries/` until one does.
   committed margins.
 - **`symbols/index.json`** lists the entry files and is written by the same
   `--write`. A new entry with no file in `libraries/` also needs `names`:
-  the names pkg-config and CMake give the library.
+  the names pkg-config and CMake give the library. A pkg-config module an
+  entry in `libraries/` does not list goes in
+  `measurements/own-sets/names.json`, with the upstream file it comes from.
 - **A curated set** (`curated` block) carries one of waybill's existing
   records unchanged, with the record as its provenance.
 - **`versions`** (OpenSSL only) is never edited by hand either. When a new

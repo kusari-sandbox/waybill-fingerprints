@@ -16,7 +16,9 @@ Usage (from the repository root):
   whose library ships two files gets one set for each.
 - An entry with no file in `libraries/` gets `names`: the names its bundled
   record lists (`record_names`), which installed-library records give the
-  library. An entry with a `libraries/` file takes its names from there.
+  library. An entry with a `libraries/` file takes its names from there,
+  and adds the pkg-config modules `names.json` lists for it: waybill takes a
+  library's names from both files.
 - The built-in `openssl` record is not carried over: the OpenSSL entry's
   derived sets replace it (waybill spec 1963, design note section 8).
 """
@@ -71,6 +73,11 @@ def main():
         entries[slug]["symbols"] = [
             {"file": f, "defined": sorted(rec["symbols"]), "min_share": share, "curated": curated, "builds": b}
             for f, b in sorted(files.items())]
+    for slug, n in json.loads((HERE / "names.json").read_text())["names"].items():
+        if "names" in entries[slug]:
+            print(f"FAIL: {slug} has names from its record and from names.json", file=sys.stderr)
+            return 1
+        entries[slug] = {"slug": slug, "names": list(n["modules"]), "symbols": entries[slug]["symbols"]}
     out = pathlib.Path("symbols")
     out.mkdir(exist_ok=True)
     for old in out.glob("*.json"):

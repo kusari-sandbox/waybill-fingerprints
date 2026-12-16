@@ -17,7 +17,7 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^\\S+$" },
-      "description": "The names installed-library records (pkg-config modules, CMake packages) give this library. Needed by a library with no libraries/ entry, whose names would otherwise come from there."
+      "description": "The names installed-library records (pkg-config modules, CMake packages) give this library. waybill adds them to the names in the library's libraries/ entry, so a library with no such entry needs them all here. Two libraries may list the same name (libcrypto)."
     },
     "symbols": {
       "type": "array",
