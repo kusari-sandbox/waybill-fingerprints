@@ -159,6 +159,12 @@ this directory yet; it stays beside `libraries/` until one does.
   committed margins.
 - **A curated set** (`curated` block) carries one of waybill's existing
   records unchanged, with the record as its provenance.
+- **`versions`** (OpenSSL only) is never edited by hand either. When a new
+  OpenSSL release series appears, or a series gets a later last release,
+  update `TAGS` in `measurements/versions/fetch_ledgers.py`, run it, then
+  `python3 -I -B scripts/derive_versions.py --write` and
+  `python3 -I -B measurements/versions/placement.py`, and commit what
+  changes.
 
 ## Updating an existing library
 

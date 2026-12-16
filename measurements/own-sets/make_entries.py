@@ -68,6 +68,10 @@ def main():
     out = pathlib.Path("symbols")
     out.mkdir(exist_ok=True)
     for old in out.glob("*.json"):
+        # `versions` is scripts/derive_versions.py's, not derived here.
+        kept = json.loads(old.read_text()).get("versions")
+        if kept and old.stem in entries:
+            entries[old.stem]["versions"] = kept
         old.unlink()
     for slug, e in sorted(entries.items()):
         (out / f"{slug}.json").write_text(json.dumps(e, indent=1) + "\n")

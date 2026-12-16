@@ -106,5 +106,14 @@ jobs:
           python3 -I -B measurements/own-sets/margins.py
           git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md
 
+      - name: Release series regenerate from the upstream ledgers
+        run: python3 -I -B scripts/derive_versions.py
+
+      - name: The committed placement is what the probe gives
+        run: |
+          set -euo pipefail
+          python3 -I -B measurements/versions/placement.py
+          git diff --exit-code -- measurements/versions/placement.json measurements/versions/placement.md
+
       - name: Cross-field invariants
         run: bash scripts/validate-invariants.sh

@@ -81,6 +81,12 @@ python3 -I -B measurements/own-sets/margins.py
 git diff --exit-code -- measurements/own-sets/margins.json measurements/own-sets/margins.md
 
 echo ""
+echo "=== Release series: derivation and placement ==="
+python3 -I -B scripts/derive_versions.py
+python3 -I -B measurements/versions/placement.py
+git diff --exit-code -- measurements/versions/placement.json measurements/versions/placement.md
+
+echo ""
 echo "=== Cross-field invariants ==="
 bash scripts/validate-invariants.sh
 
