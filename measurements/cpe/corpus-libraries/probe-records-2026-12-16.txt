@@ -1,0 +1,4 @@
+kernel:util-linux	18
+util-linux_project:util-linux	1
+openssl:openssl	330
+waybill-fixture-vendor:waybill-fixture-product	0

@@ -1,0 +1,10 @@
+# product	vendor	dictionary-entries
+elfutils	elfutils_project	62
+gnu_mpfr	mpfr	2
+libcap	libcap_project	69
+libnl	libnl_project	57
+util-linux	kernel	229
+util-linux	util-linux_project	8
+zstandard	facebook	67
+# control+	openssl:openssl	387
+# control-	waybill-fixture-vendor:waybill-fixture-product	0

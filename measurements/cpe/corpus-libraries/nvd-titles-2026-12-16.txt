@@ -1,0 +1,28 @@
+=== bash (92 entries) ===
+    gnu                          GNU Bourne-Again SHellbash (GNU Bash) 3.0
+=== zstd (0 entries) ===
+=== zstandard (67 entries) ===
+    facebook                     Facebook Zstandard
+=== mpfr (0 entries) ===
+=== gnu_mpfr (2 entries) ===
+    mpfr                         MPFR GNU MPFR 3.1.2 Patch 10
+=== libcap (69 entries) ===
+    libcap_project               libcap Project libcap 2.00
+=== libcap2 (0 entries) ===
+libdrm	ERR	timeout
+=== libdw (0 entries) ===
+=== libelf (0 entries) ===
+=== elfutils (62 entries) ===
+    elfutils_project             elfutils project elfutils 0.123
+=== libblkid (0 entries) ===
+=== libmount (0 entries) ===
+=== util-linux (237 entries) ===
+    kernel                       kernel util-linux 2.14.1
+    util-linux_project           util-linux Project util-linux 2.24.2-1
+=== libnl (57 entries) ===
+    libnl_project                libnl Project libnl 2.0
+=== libnl3 (0 entries) ===
+=== libva (0 entries) ===
+=== numactl (0 entries) ===
+=== libnuma (0 entries) ===
+=== waybill-fixture-product (0 entries) ===
