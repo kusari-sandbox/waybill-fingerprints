@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kusari-sandbox/waybill-fingerprints/schema/symbol-sets.v1.json",
+  "title": "An entry's own symbol sets (symbols/<slug>.json)",
+  "description": "The symbols evidence of waybill spec 1963, kept beside libraries/ until a waybill release reads it. One set per library file. scripts/derive_symbols.py regenerates every derived set from its builds and checks that no two entries share a symbol.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "symbols"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.+-]*$",
+      "description": "The library entry this belongs to; equals the file name."
+    },
+    "symbols": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/set" }
+    }
+  },
+  "$defs": {
+    "set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "defined", "min_share", "builds"],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^lib[a-z0-9_+-]+$",
+          "description": "The library file the set is for, without version or extension: libcrypto, libssl."
+        },
+        "defined": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^\\S+$" },
+          "description": "The entry's own symbols, sorted. Derived: every build defines them and no build of another entry does. Curated: chosen by hand."
+        },
+        "min_share": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "The fraction of `defined` a file must define to be a candidate."
+        },
+        "builds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/build" },
+          "description": "The observed builds. Each has a symbol list, observations/symbols/<sha256>.txt."
+        },
+        "curated": { "$ref": "#/$defs/curated" }
+      },
+      "if": { "type": "object", "not": { "required": ["curated"], "properties": { "curated": true } } },
+      "then": { "type": "object", "properties": { "builds": { "type": "array", "minItems": 1 } } }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "package", "sha256", "format", "identity"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "description": "The upstream version, from `identity`." },
+        "package": { "type": "string", "minLength": 1, "description": "Where the census saw the file: its root, owning package and package version; or, with no package database, its root and path." },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the binary the symbols were read from." },
+        "format": { "enum": ["elf", "macho", "pe"] },
+        "identity": {
+          "enum": ["package", "keg", "banner", "tag"],
+          "description": "What says which library and version the file is: the package manager's database, a Homebrew keg, the file's own version banner (Windows), or the upstream tag a control was built from. Never the symbols."
+        }
+      }
+    },
+    "curated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record", "waybill_file", "waybill_file_sha256", "required"],
+      "properties": {
+        "record": { "type": "string", "description": "The waybill record the set was taken from, unchanged." },
+        "waybill_file": { "type": "string" },
+        "waybill_file_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "required": { "type": "integer", "minimum": 1, "description": "The record's own minimum count; `min_share` is this over the number of symbols, rounded down to four places." },
+        "upstream": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "tag", "file", "sha256"],
+          "properties": {
+            "project": { "type": "string" },
+            "tag": { "type": "string" },
+            "file": { "type": "string" },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          }
+        }
+      }
+    }
+  }
+}

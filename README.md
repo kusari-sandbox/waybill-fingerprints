@@ -15,6 +15,15 @@ the facts waybill identifies libraries in binaries by. Two kinds live here:
   `corpus/<library>.json` identifies a statically linked C library from
   the public-API symbols it exports.
 
+A third kind is being prepared and is read by no waybill release yet:
+
+- **`symbols/`**: own symbol sets (waybill spec 1963). For each library
+  file, the symbols every observed build of the library defines and no
+  build of another library does. Each set is regenerated from the builds it
+  lists, whose symbol lists are in `observations/`, by
+  `scripts/derive_symbols.py`. How well the sets separate libraries is
+  measured in [`measurements/own-sets/`](./measurements/own-sets/README.md).
+
 ## What this repository IS
 
 - A versioned, commit-pinned collection of identity data. Every SBOM
@@ -48,13 +57,23 @@ the facts waybill identifies libraries in binaries by. Two kinds live here:
 │   ├── index.json                           # Lists the fingerprint records
 │   ├── openssl.json                         # One record per library
 │   └── …
+├── symbols/
+│   ├── openssl.json                         # One file per entry: its own symbol sets
+│   └── …
+├── observations/
+│   ├── index.json                           # Each observed file: digest, source, identity
+│   └── symbols/<sha256>.txt                 # The symbols one binary defines
+├── measurements/
+│   └── own-sets/                            # Probes and their outputs for symbols/
 ├── schema/
 │   ├── library-entry.v1.json                # JSON Schema for `libraries/<slug>.json`
 │   ├── library-index.v1.json                # JSON Schema for `libraries/index.json`
 │   ├── fingerprint-record.v1.json           # JSON Schema for `corpus/<library>.json`
-│   └── index.v1.json                        # JSON Schema for `corpus/index.json`
+│   ├── index.v1.json                        # JSON Schema for `corpus/index.json`
+│   └── symbol-sets.v1.json                  # JSON Schema for `symbols/<slug>.json`
 ├── scripts/
 │   ├── validate.sh                          # Local pre-flight validator (matches CI)
+│   ├── derive_symbols.py                    # Regenerates and checks `symbols/`
 │   └── validate-invariants.sh               # Cross-field invariant checker
 └── .github/workflows/
     └── validate-corpus.yml                  # CI: schema + invariants validation
