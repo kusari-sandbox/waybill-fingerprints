@@ -1,0 +1,25 @@
+{
+ "note": "Names installed-library records give a library that its libraries/ entry does not list: the pkg-config modules upstream installs. Each name is the file name of an upstream .pc template, without `.pc.in`, at the tag and commit given. make_entries.py copies them to symbols/<slug>.json `names`.",
+ "names": {
+  "sqlite": {
+   "source": "sqlite/sqlite tag version-3.51.3, commit a5333afb9ad1aa473f8963b92caeaa955f47dc74",
+   "modules": {"sqlite3": "sqlite3.pc.in"}
+  },
+  "openssl": {
+   "source": "openssl/openssl tag openssl-3.5.0, commit 636dfadc70ce26f2473870570bfd9ec352806b1d",
+   "modules": {"libcrypto": "exporters/pkg-config/libcrypto.pc.in", "libssl": "exporters/pkg-config/libssl.pc.in"}
+  },
+  "libressl": {
+   "source": "libressl/portable tag v4.1.0, commit a9ec775c091626f372b5129169d674372fe16ed8",
+   "modules": {"libcrypto": "libcrypto.pc.in", "libssl": "libssl.pc.in", "libtls": "libtls.pc.in"}
+  },
+  "pcre2": {
+   "source": "PCRE2Project/pcre2 tag pcre2-10.42, commit 52c08847921a324c804cabf2814549f50bce1265",
+   "modules": {"libpcre2-8": "libpcre2-8.pc.in", "libpcre2-16": "libpcre2-16.pc.in", "libpcre2-32": "libpcre2-32.pc.in", "libpcre2-posix": "libpcre2-posix.pc.in"}
+  },
+  "pcre": {
+   "source": "PCRE2Project/pcre1 (the archive of PCRE1; it has no tags), commit c52be808155d837c54fd1bfde3d2b21e4d8900f7",
+   "modules": {"libpcre": "libpcre.pc.in", "libpcre16": "libpcre16.pc.in", "libpcre32": "libpcre32.pc.in", "libpcrecpp": "libpcrecpp.pc.in", "libpcreposix": "libpcreposix.pc.in"}
+  }
+ }
+}
